@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self';">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amber Forge</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0604;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .tag{position:fixed;left:28px;bottom:24px;color:#ffd9a0;text-shadow:0 2px 14px #000,0 0 3px #000;pointer-events:none;max-width:70vw}
+  .tag h1{margin:0;font-size:clamp(20px,3.2vw,34px);letter-spacing:.32em;font-weight:400}
+  .tag p{margin:6px 0 0;font-size:clamp(11px,1.4vw,14px);opacity:.78;letter-spacing:.08em}
+  .scrim{position:fixed;left:0;bottom:0;width:min(78vw,720px);height:200px;pointer-events:none;background:linear-gradient(to top right,rgba(8,3,1,.8),rgba(8,3,1,0) 85%)}
+  #fallback{display:none;position:fixed;inset:0;color:#ffd9a0;align-items:center;justify-content:center;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<div class="scrim"></div>
+<div class="tag"><h1>AMBER FORGE</h1><p>Move to wake the crust. Press to crack it open.</p></div>
+<div id="fallback">This piece needs WebGL to light the crust.</div>
+<script>
+(function(){
+var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a,0.0,1.0); }";
+
+var FS = [
+"precision highp float;",
+"uniform float uT; uniform vec2 uR; uniform vec3 uM; uniform float uB;",
+"",
+"vec2 h22(vec2 p){",
+"  p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)));",
+"  return fract(sin(p)*43758.5453);",
+"}",
+"float h21(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }",
+"float vnoise(vec2 p){",
+"  vec2 i = floor(p), f = fract(p);",
+"  f = f*f*(3.0-2.0*f);",
+"  float a = h21(i), b = h21(i+vec2(1.0,0.0)), c = h21(i+vec2(0.0,1.0)), d = h21(i+vec2(1.0,1.0));",
+"  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);",
+"}",
+"float fbm(vec2 p){",
+"  float s = 0.0, a = 0.5;",
+"  for(int i=0;i<4;i++){ s += a*vnoise(p); p = p*2.03 + vec2(7.1,3.7); a *= 0.5; }",
+"  return s;",
+"}",
+"",
+"// voronoi: x = edge distance, y = cell id hash, z = F1 distance",
+"vec3 vor(vec2 x){",
+"  vec2 n = floor(x), f = fract(x);",
+"  vec2 mg = vec2(0.0), mr = vec2(0.0);",
+"  float md = 8.0;",
+"  for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){",
+"    vec2 g = vec2(float(i),float(j));",
+"    vec2 o = h22(n+g);",
+"    o = 0.5 + 0.38*sin(uT*0.15 + 6.2831*o);",
+"    vec2 r = g + o - f;",
+"    float d = dot(r,r);",
+"    if(d<md){ md = d; mr = r; mg = g; }",
+"  }",
+"  float ed = 8.0;",
+"  for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){",
+"    vec2 g = mg + vec2(float(i),float(j));",
+"    vec2 o = h22(n+g);",
+"    o = 0.5 + 0.38*sin(uT*0.15 + 6.2831*o);",
+"    vec2 r = g + o - f;",
+"    if(dot(mr-r,mr-r) > 0.00001){",
+"      ed = min(ed, dot(0.5*(mr+r), normalize(r-mr)));",
+"    }",
+"  }",
+"  return vec3(ed, h21(n+mg), sqrt(md));",
+"}",
+"",
+"// heat field: focal cluster plus pointer plus click burst",
+"float heatAt(vec2 p, vec2 asp){",
+"  vec2 fc = vec2(0.64,0.50)*asp;",
+"  fc += 0.03*vec2(sin(uT*0.21), cos(uT*0.17));",
+"  float d = length(p - fc);",
+"  float h = exp(-d*d*5.5);",
+"  vec2 mp = uM.xy*asp;",
+"  float dm = length(p - mp);",
+"  h += uM.z*0.8*exp(-dm*dm*28.0);",
+"  h += uB*0.9*exp(-dm*dm*10.0);",
+"  return h;",
+"}",
+"",
+"// returns height (x), crack mask (y), cell id (z), crack core (w)",
+"vec4 field(vec2 p, vec2 asp){",
+"  vec2 q = p;",
+"  float w = fbm(q*1.3 + 3.0);",
+"  q += (w-0.5)*0.55;",
+"  float heat = heatAt(p, asp);",
+"  // big plates",
+"  vec3 vb = vor(q*3.1);",
+"  // fine fracturing inside plates, only visible near hot zones and as fine ash cracks",
+"  vec3 vs = vor(q*9.0 + 11.0);",
+"  float crackB = 1.0 - smoothstep(0.015, 0.060 + 0.11*heat, vb.x);",
+"  float crackS = 1.0 - smoothstep(0.010, 0.030 + 0.05*heat, vs.x);",
+"  crackS *= (0.25 + 0.75*smoothstep(0.35,0.75, fbm(q*2.0+20.0)+heat*0.6));",
+"  float crack = max(crackB, crackS*0.7);",
+"  float core = 1.0 - smoothstep(0.0, 0.028 + 0.05*heat, vb.x);",
+"  float dome = smoothstep(0.0, 0.40, vb.x) * (0.6 + 0.4*vb.y);",
+"  float grain = fbm(q*18.0)*0.12 + vnoise(q*60.0)*0.04;",
+"  float hgt = dome*0.65 + grain - crack*0.6;",
+"  return vec4(hgt, crack, vb.y, max(core, crackS*0.5));",
+"}",
+"",
+"void main(){",
+"  vec2 res = uR;",
+"  vec2 uv = gl_FragCoord.xy / res;",
+"  vec2 asp = vec2(res.x/res.y, 1.0);",
+"  vec2 p = uv*asp;",
+"  float heat = heatAt(p, asp);",
+"",
+"  vec4 F = field(p, asp);",
+"  float e = 1.5/res.y;",
+"  float hx = field(p+vec2(e,0.0), asp).x;",
+"  float hy = field(p+vec2(0.0,e), asp).x;",
+"  vec3 N = normalize(vec3((F.x-hx)*9.0, (F.x-hy)*9.0, 1.0));",
+"",
+"  // slow glow breath along cracks",
+"  float pulse = 0.78 + 0.22*sin(uT*0.9 + fbm(p*3.0)*8.0);",
+"  float flow = fbm(p*5.0 + vec2(uT*0.05, -uT*0.08));",
+"",
+"  // plate surface: charred basalt with warm variation",
+"  vec3 plateA = vec3(0.14,0.085,0.06);",
+"  vec3 plateB = vec3(0.30,0.15,0.08);",
+"  vec3 plate = mix(plateA, plateB, F.z*0.7 + flow*0.5);",
+"  plate *= 0.8 + 0.5*F.x;",
+"  // cooled ash dusting",
+"  float ash = smoothstep(0.55,0.85,fbm(p*7.0+40.0))*(1.0-heat);",
+"  plate = mix(plate, vec3(0.17,0.145,0.13), ash*0.55);",
+"",
+"  // key light from upper left, low raking angle for relief",
+"  vec3 L = normalize(vec3(-0.55,0.6,0.55));",
+"  float dif = clamp(dot(N,L)*0.5+0.5, 0.0, 1.0);",
+"  vec3 H = normalize(L+vec3(0.0,0.0,1.0));",
+"  float spec = pow(clamp(dot(N,H),0.0,1.0), 40.0);",
+"  vec3 lit = plate*(0.45 + 1.15*dif*dif) + vec3(1.0,0.62,0.32)*spec*0.22*(1.0-ash);",
+"",
+"  // underglow: heat bleeds into plate edges and the whole focal region",
+"  float edgeGlow = (1.0 - smoothstep(0.0, 0.38, F.w*0.0 + (1.0-F.y)))*0.0;",
+"  float nearCrack = F.y;",
+"  vec3 ember = vec3(0.95,0.34,0.06);",
+"  lit += ember*0.25*smoothstep(0.0,1.0,heat)*(0.4+flow)*(0.4+F.x);",
+"",
+"  // molten ramp: obsidian -> copper -> amber -> cream, never clipped",
+"  float m = nearCrack * pulse * (0.55 + 0.9*heat + 0.35*flow);",
+"  m += F.w*0.35*heat;",
+"  vec3 c0 = vec3(0.30,0.07,0.02);",
+"  vec3 c1 = vec3(0.85,0.27,0.04);",
+"  vec3 c2 = vec3(1.0,0.58,0.14);",
+"  vec3 c3 = vec3(1.0,0.86,0.58);",
+"  vec3 mol = mix(c0, c1, smoothstep(0.0,0.45,m));",
+"  mol = mix(mol, c2, smoothstep(0.35,0.85,m));",
+"  mol = mix(mol, c3, smoothstep(1.05,1.6,m)*heat);",
+"  vec3 col = mix(lit, mol*(0.7+0.5*F.w), smoothstep(0.08,0.55,nearCrack));",
+"",
+"  // faint haze glow over the focal region",
+"  col += vec3(0.5,0.17,0.04)*0.18*heat*heat;",
+"",
+"  // drifting embers",
+"  for(int i=0;i<10;i++){",
+"    float fi = float(i);",
+"    float sd = fi*7.31;",
+"    float sp = 0.03 + 0.04*fract(sd*0.37);",
+"    vec2 ep = vec2(fract(sin(sd)*91.7)*asp.x*1.1 + 0.06*sin(uT*0.4+sd), fract(uT*sp + fract(sd*0.13)));",
+"    ep.x += 0.0;",
+"    float d = length(p - ep);",
+"    float tw = 0.5+0.5*sin(uT*3.0+sd*3.0);",
+"    col += vec3(1.0,0.55,0.15)*exp(-d*d*9000.0)*(0.5+0.5*tw)*0.9;",
+"  }",
+"",
+"  // vignette biased toward focal point so the eye has a center",
+"  vec2 vc = (uv - vec2(0.60,0.50));",
+"  float vg = 1.0 - smoothstep(0.30, 1.05, length(vc*vec2(1.0,1.15)));",
+"  col *= 0.35 + 0.8*vg;",
+"",
+"  // filmic curve and gentle grain",
+"  col = col/(1.0+col*0.55);",
+"  col = pow(col, vec3(0.92));",
+"  col += (h21(gl_FragCoord.xy + uT)-0.5)*0.015;",
+"  gl_FragColor = vec4(max(col,0.0), 1.0);",
+"}"
+].join("\n");
+
+var canvas = document.getElementById('c');
+var gl = canvas.getContext('webgl', {antialias:false, alpha:false}) || canvas.getContext('experimental-webgl');
+if(!gl){ document.getElementById('fallback').style.display='flex'; return; }
+
+function sh(type, src){
+  var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ console.warn(gl.getShaderInfoLog(s)); }
+  return s;
+}
+var prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){
+  document.getElementById('fallback').style.display='flex'; return;
+}
+gl.useProgram(prog);
+var buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+var loc = gl.getAttribLocation(prog,'a');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+var uT = gl.getUniformLocation(prog,'uT'), uR = gl.getUniformLocation(prog,'uR'),
+    uM = gl.getUniformLocation(prog,'uM'), uB = gl.getUniformLocation(prog,'uB');
+
+var mx = 0.62, my = 0.5, mActive = 0, burst = 0, tm = 12.0;
+var quality = 0.8;
+
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio||1, 1.5) * quality;
+  var w = Math.max(2, Math.floor(window.innerWidth*dpr)), h = Math.max(2, Math.floor(window.innerHeight*dpr));
+  if(canvas.width!==w || canvas.height!==h){ canvas.width = w; canvas.height = h; }
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+window.addEventListener('resize', resize);
+
+function setPointer(cx, cy){
+  mx = cx/window.innerWidth; my = 1 - cy/window.innerHeight; mActive = 1;
+}
+window.addEventListener('pointermove', function(e){ setPointer(e.clientX, e.clientY); });
+window.addEventListener('pointerdown', function(e){ setPointer(e.clientX, e.clientY); burst = 1; });
+
+function draw(){
+  resize();
+  gl.uniform1f(uT, tm);
+  gl.uniform2f(uR, canvas.width, canvas.height);
+  gl.uniform3f(uM, mx, my, mActive);
+  gl.uniform1f(uB, burst);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+draw(); // synchronous first frame
+
+var last = performance.now(), slow = 0;
+function frame(now){
+  var dt = Math.min((now-last)/1000, 0.1); last = now;
+  tm += dt;
+  burst *= Math.pow(0.12, dt);
+  mActive *= Math.pow(0.5, dt*0.35);
+  if(mActive < 0.02) mActive = 0;
+  if(dt > 0.045){ slow++; if(slow>20 && quality>0.45){ quality -= 0.1; slow = 0; } } else if(slow>0) slow--;
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

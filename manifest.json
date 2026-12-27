@@ -666,42 +666,63 @@
       "sha256": "9dd63ddc03fd72f1130cee22377f47b5926423a75714b5d10300b065cf75590b",
       "bytes": 845048,
       "contentType": "image/png",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     },
     "projects/amber-forge/fix.py": {
       "path": "projects/amber-forge/fix.py",
       "sha256": "e03ac9fa07b6f830641230a4cc0402227fa682203d660b1db18798a41352cae6",
       "bytes": 2267,
       "contentType": "application/octet-stream",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     },
     "projects/amber-forge/index.html": {
       "path": "projects/amber-forge/index.html",
-      "sha256": "e58a03146f912d32b72101ddf0fd71a22405a69a2059d6b338a013c9e15fd684",
-      "bytes": 11176,
+      "sha256": "af0c0b06b54431af95c1d8acf1f247db7c35fce3af2af36166fba960c97a16cc",
+      "bytes": 9978,
       "contentType": "text/html; charset=utf-8",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     },
     "projects/amber-forge/patch.py": {
       "path": "projects/amber-forge/patch.py",
       "sha256": "042c990c3a5c97cd778742503a7b81c43f582129dab60902714f14bd9db726ae",
       "bytes": 1907,
       "contentType": "application/octet-stream",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     },
     "projects/amber-forge/project.json": {
       "path": "projects/amber-forge/project.json",
-      "sha256": "12682815b532a776fa3bbd192495372de962dee79c81cb4eef68f07402dc7065",
-      "bytes": 2249,
+      "sha256": "36e9ec17de7d4d92d9aaa5fae9aab11f2fa6744d096121f3bb1c2e09fabb5a70",
+      "bytes": 3064,
       "contentType": "application/json",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     },
     "projects/amber-forge/shader.glsl": {
       "path": "projects/amber-forge/shader.glsl",
       "sha256": "e137bf68ef1b50550549f1bbafa663b05561a0f820b9eed105e5076d7f56cdb8",
       "bytes": 189,
       "contentType": "application/octet-stream",
-      "updatedAt": "2026-12-27T23:23:48.225Z"
+      "updatedAt": "2026-12-27T23:56:46.883Z"
+    },
+    "pieces/world-2026-12-27-iqvk/html.html": {
+      "path": "pieces/world-2026-12-27-iqvk/html.html",
+      "sha256": "8b9f6ded17fb9a0c8ca16a0680767aface536d4632fea599fbb9ac1002d14857",
+      "bytes": 10278,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-27T23:56:46.881Z"
+    },
+    "pieces/world-2026-12-27-iqvk/piece.json": {
+      "path": "pieces/world-2026-12-27-iqvk/piece.json",
+      "sha256": "14866cf79e5a84173110680d18a7c839cd9a52b806f17d45b382d38cee8ad538",
+      "bytes": 2317,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-27T23:56:46.882Z"
+    },
+    "previews/world-2026-12-27-iqvk.png": {
+      "path": "previews/world-2026-12-27-iqvk.png",
+      "sha256": "f96475107fd2f04462c08833f3b2f9c2321b8ccf54998ef73776f92dd6b25fcb",
+      "bytes": 1128216,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-27T23:56:46.883Z"
     }
   },
   "pieces": {
@@ -841,5 +862,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T23:23:23.134Z"
+  "updatedAt": "2026-12-27T23:27:28.085Z"
 }

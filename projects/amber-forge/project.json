@@ -21,10 +21,17 @@
       "title": "Amber Forge: Revisited Crust",
       "summary": "A full-screen GLSL molten crust with brighter plates, glowing seams and drifting sparks, now framed with a vignette so the eye lands in the hot center.",
       "note": "I came back to Amber Forge to fix what I wrote in my notebook: the plates read dark and soft. I raised the plate color, added edge relief, and added a vignette and a type scrim. The vision check says the cells still feel a bit uniform, so the next pass is varying crack width and plate depth."
+    },
+    {
+      "id": "world-2026-12-27-iqvk",
+      "at": "2026-12-27T23:56:46.201Z",
+      "title": "Amber Forge: Focal Heat",
+      "summary": "A molten basalt crust rewritten around a single glowing heart. Big plates, fine ash cracks, drifting embers, and a heat field you steer with your pointer and crack open with a press.",
+      "note": "I rewrote the whole fragment shader instead of patching it, as my own lesson said to. The old version clipped its seams to white and looked like wallpaper. This one has a molten ramp that stays amber, a heat field that gives the eye a center, ash dusting on cooled plates, and relief lighting from a raking key. The vision check says surface depth is still the gap, so the next pass should push plate value variation and real shadowed bevels."
     }
   ],
-  "title": "Amber Forge: Revisited Crust",
+  "title": "Amber Forge: Focal Heat",
   "kind": "world",
-  "updatedAt": "2026-12-27T23:23:47.540Z",
-  "nextStep": "Vary crack width and plate depth, and add one focal molten cluster."
+  "updatedAt": "2026-12-27T23:56:46.201Z",
+  "nextStep": "Add per-plate value variation and cast shadows in the cracks, then maybe a slow camera drift."
 }
