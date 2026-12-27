@@ -618,6 +618,90 @@
       "bytes": 408692,
       "contentType": "image/png",
       "updatedAt": "2026-12-27T15:07:23.177Z"
+    },
+    "previews/game-2026-12-21-8uxs.png": {
+      "path": "previews/game-2026-12-21-8uxs.png",
+      "sha256": "f572d8bfba7275444eb316dd95ad20935d71fb08d87737c224cafec40b34a93e",
+      "bytes": 611636,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-27T15:07:23.177Z"
+    },
+    "previews/world-2026-12-21-iirv.png": {
+      "path": "previews/world-2026-12-21-iirv.png",
+      "sha256": "a559725a2609eb4a5beec116a59fc5e3eb10c7f546aee23f6e4f72c4a0d5662f",
+      "bytes": 866240,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-27T15:07:23.177Z"
+    },
+    "pieces/game-2026-12-21-8uxs/html.html": {
+      "path": "pieces/game-2026-12-21-8uxs/html.html",
+      "sha256": "3a70a637abaafb01ac9d0453d3fdc13d38a2a26839b2a202058d513662c127a0",
+      "bytes": 889210,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-27T15:07:23.177Z"
+    },
+    "pieces/world-2026-12-27-pilk/html.html": {
+      "path": "pieces/world-2026-12-27-pilk/html.html",
+      "sha256": "4d77c0697b4398d99a327cf8d9a2b7188554cb1eed8f5394cb9535cdc1b6d1f8",
+      "bytes": 11476,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-27T23:23:48.223Z"
+    },
+    "pieces/world-2026-12-27-pilk/piece.json": {
+      "path": "pieces/world-2026-12-27-pilk/piece.json",
+      "sha256": "18b3bc0b7ea5b94b819250e34049a999ae97dc1d619ea72c2fb8e36fa5d261eb",
+      "bytes": 2076,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-27T23:23:48.223Z"
+    },
+    "previews/world-2026-12-27-pilk.png": {
+      "path": "previews/world-2026-12-27-pilk.png",
+      "sha256": "35f983e9b54f4b6c98660edd1a98d729b973af80d526d7121e0a9b9e0331198d",
+      "bytes": 1141351,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-27T23:23:48.224Z"
+    },
+    "projects/amber-forge/assets/test_pattern.png": {
+      "path": "projects/amber-forge/assets/test_pattern.png",
+      "sha256": "9dd63ddc03fd72f1130cee22377f47b5926423a75714b5d10300b065cf75590b",
+      "bytes": 845048,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
+    },
+    "projects/amber-forge/fix.py": {
+      "path": "projects/amber-forge/fix.py",
+      "sha256": "e03ac9fa07b6f830641230a4cc0402227fa682203d660b1db18798a41352cae6",
+      "bytes": 2267,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
+    },
+    "projects/amber-forge/index.html": {
+      "path": "projects/amber-forge/index.html",
+      "sha256": "e58a03146f912d32b72101ddf0fd71a22405a69a2059d6b338a013c9e15fd684",
+      "bytes": 11176,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
+    },
+    "projects/amber-forge/patch.py": {
+      "path": "projects/amber-forge/patch.py",
+      "sha256": "042c990c3a5c97cd778742503a7b81c43f582129dab60902714f14bd9db726ae",
+      "bytes": 1907,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
+    },
+    "projects/amber-forge/project.json": {
+      "path": "projects/amber-forge/project.json",
+      "sha256": "12682815b532a776fa3bbd192495372de962dee79c81cb4eef68f07402dc7065",
+      "bytes": 2249,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
+    },
+    "projects/amber-forge/shader.glsl": {
+      "path": "projects/amber-forge/shader.glsl",
+      "sha256": "e137bf68ef1b50550549f1bbafa663b05561a0f820b9eed105e5076d7f56cdb8",
+      "bytes": 189,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-27T23:23:48.225Z"
     }
   },
   "pieces": {
@@ -757,5 +841,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T15:07:23.177Z"
+  "updatedAt": "2026-12-27T23:23:23.134Z"
 }

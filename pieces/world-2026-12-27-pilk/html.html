@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self';">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amber Forge</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0604;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .tag{position:fixed;left:28px;bottom:24px;color:#ffd9a0;text-shadow:0 2px 14px #000,0 0 3px #000;pointer-events:none;max-width:70vw}
+  .tag h1{margin:0;font-size:clamp(20px,3.2vw,34px);letter-spacing:.32em;font-weight:400}
+  .tag p{margin:6px 0 0;font-size:clamp(11px,1.4vw,14px);opacity:.78;letter-spacing:.08em}
+  .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,rgba(0,0,0,0) 35%,rgba(8,3,1,.72) 100%)}
+  .scrim{position:fixed;left:0;bottom:0;width:min(78vw,720px);height:200px;pointer-events:none;background:linear-gradient(to top right,rgba(8,3,1,.85),rgba(8,3,1,0) 85%)}
+  #fallback{display:none;position:fixed;inset:0;color:#ffd9a0;align-items:center;justify-content:center;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vig"></div><div class="scrim"></div>
+<div class="tag"><h1>AMBER FORGE</h1><p>Move to wake the crust. Press to crack it open.</p></div>
+<div id="fallback">This piece needs WebGL to light the crust.</div>
+<script>
+(function(){
+var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a,0.0,1.0); }";
+
+var FS = [
+"precision highp float;",
+"uniform float uT; uniform vec2 uR; uniform vec3 uM; uniform float uB;",
+"",
+"float h11(float n){ return fract(sin(n*127.1)*43758.5453); }",
+"vec2 h22(vec2 p){",
+"  p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)));",
+"  return fract(sin(p)*43758.5453);",
+"}",
+"float h21(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }",
+"",
+"float vnoise(vec2 p){",
+"  vec2 i = floor(p), f = fract(p);",
+"  f = f*f*(3.0-2.0*f);",
+"  float a = h21(i), b = h21(i+vec2(1,0)), c = h21(i+vec2(0,1)), d = h21(i+vec2(1,1));",
+"  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y);",
+"}",
+"float fbm(vec2 p){",
+"  float s = 0.0, a = 0.5;",
+"  for(int i=0;i<5;i++){ s += a*vnoise(p); p = p*2.03 + vec2(7.1,3.7); a *= 0.5; }",
+"  return s;",
+"}",
+"",
+"// Animated voronoi. returns (edgeDistance, cellHash, F1)",
+"vec3 vor(vec2 x){",
+"  vec2 n = floor(x), f = fract(x);",
+"  vec2 mg = vec2(0.0), mr = vec2(0.0);",
+"  float md = 8.0;",
+"  for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){",
+"    vec2 g = vec2(float(i),float(j));",
+"    vec2 o = h22(n+g);",
+"    o = 0.5 + 0.42*sin(uT*0.18 + 6.2831*o);",
+"    vec2 r = g + o - f;",
+"    float d = dot(r,r);",
+"    if(d<md){ md = d; mr = r; mg = g; }",
+"  }",
+"  md = 8.0;",
+"  for(int j=-2;j<=2;j++) for(int i=-2;i<=2;i++){",
+"    vec2 g = mg + vec2(float(i),float(j));",
+"    vec2 o = h22(n+g);",
+"    o = 0.5 + 0.42*sin(uT*0.18 + 6.2831*o);",
+"    vec2 r = g + o - f;",
+"    if(dot(mr-r,mr-r) > 0.00001){",
+"      md = min(md, dot(0.5*(mr+r), normalize(r-mr)));",
+"    }",
+"  }",
+"  return vec3(md, h21(n+mg), length(mr));",
+"}",
+"",
+"// plate height: raised plates, sunken seams, grainy top",
+"float height(vec2 p, out vec3 v){",
+"  v = vor(p);",
+"  float plate = smoothstep(0.0, 0.16, v.x);",
+"  float tilt = (v.y-0.5)*0.12;",
+"  float grain = fbm(p*7.0)*0.05;",
+"  return plate*(0.8 + tilt) + grain*plate;",
+"}",
+"",
+"vec3 ramp(float t){",
+"  // black-red -> deep orange -> amber -> pale yellow -> white hot",
+"  vec3 c = vec3(0.0);",
+"  c = mix(c, vec3(0.55,0.06,0.01), smoothstep(0.0,0.25,t));",
+"  c = mix(c, vec3(1.00,0.30,0.03), smoothstep(0.2,0.5,t));",
+"  c = mix(c, vec3(1.00,0.62,0.14), smoothstep(0.45,0.75,t));",
+"  c = mix(c, vec3(1.00,0.92,0.60), smoothstep(0.7,1.0,t));",
+"  return c;",
+"}",
+"",
+"float embers(vec2 uv, float aspect, float layer){",
+"  float sc = 9.0 + layer*7.0;",
+"  vec2 q = vec2(uv.x*aspect, uv.y)*sc;",
+"  q.y -= uT*(0.35 + layer*0.28);",
+"  q.x += sin(uT*0.7 + q.y*1.3 + layer*5.0)*0.35;",
+"  vec2 id = floor(q), f = fract(q)-0.5;",
+"  vec2 r = h22(id+layer*17.0);",
+"  float on = step(0.72, h21(id+layer*3.1));",
+"  vec2 off = (r-0.5)*0.55;",
+"  float d = length(f-off);",
+"  float tw = 0.5+0.5*sin(uT*(2.0+r.x*4.0)+r.y*30.0);",
+"  float rad = 0.035 + 0.03*r.x;",
+"  return on * smoothstep(rad*2.4, 0.0, d) * (0.4+0.6*tw);",
+"}",
+"",
+"void main(){",
+"  vec2 res = uR;",
+"  float aspect = res.x/res.y;",
+"  vec2 uv = gl_FragCoord.xy/res;",
+"  vec2 q = (uv-0.5)*vec2(aspect,1.0);",
+"",
+"  // slow camera drift and heat shimmer",
+"  float scale = 4.2;",
+"  vec2 p = q*scale + vec2(uT*0.05, uT*0.022);",
+"  p += (vec2(fbm(p*0.8+uT*0.07), fbm(p*0.8+9.0-uT*0.06))-0.5)*0.22;",
+"",
+"  // focal hot cluster, drifts slowly, plus cursor heat",
+"  vec2 focus = vec2(0.20*sin(uT*0.05), 0.12*cos(uT*0.04)) + vec2(-0.12,0.02);",
+"  float fd = length(q-focus);",
+"  float cluster = exp(-fd*fd*5.5);",
+"  vec2 mq = (uM.xy-0.5)*vec2(aspect,1.0);",
+"  float md = length(q-mq);",
+"  float cursor = exp(-md*md*14.0)*uM.z;",
+"  float burst = uB*exp(-md*md*7.0);",
+"",
+"  // heat field",
+"  float hf = fbm(p*0.45 + vec2(uT*0.03, -uT*0.04));",
+"  float pulse = 0.5+0.5*sin(uT*0.9 + hf*9.0);",
+"  float heat = clamp(0.30 + hf*0.55 + cluster*0.9 + cursor*0.7 + burst*1.2, 0.0, 1.6);",
+"  heat *= 0.88 + 0.12*pulse;",
+"",
+"  // height and normal from finite differences",
+"  vec3 v0, vx, vy;",
+"  float e = 0.025;",
+"  float h0 = height(p, v0);",
+"  float hx = height(p+vec2(e,0.0), vx);",
+"  float hy = height(p+vec2(0.0,e), vy);",
+"  vec2 grad = vec2(hx-h0, hy-h0)/e;",
+"  vec3 n = normalize(vec3(-grad*0.55, 1.0));",
+"",
+"  float edge = v0.x;",
+"  float cellH = v0.y;",
+"",
+"  // seam width swells where it is hot",
+"  float w = 0.012 + 0.05*heat;",
+"  float core = smoothstep(w, 0.0, edge);                 // molten channel",
+"  float mid  = exp(-edge*(10.0/(0.4+heat)));             // bleed glow",
+"  float wide = exp(-edge*3.2);                           // ambient spill",
+"",
+"  // seam temperature with moving hot spots and cooled crust skin",
+"  float flow = fbm(p*2.2 + vec2(uT*0.12, uT*0.07));",
+"  float temp = clamp(core*(0.55 + flow*0.75 + heat*0.35), 0.0, 1.2);",
+"  vec3 molten = ramp(temp) * (0.8 + 1.6*core);",
+"",
+"  // basalt plate albedo, varies per plate, with mineral grain and cracks",
+"  float g1 = fbm(p*9.0 + cellH*40.0);",
+"  float g2 = vnoise(p*38.0);",
+"  vec3 base = mix(vec3(0.075,0.062,0.058), vec3(0.17,0.13,0.11), cellH);",
+"  base *= 0.65 + 0.9*g1;",
+"  base += vec3(0.05,0.03,0.015)*smoothstep(0.78,0.95,g2);",
+"  // oxide dusting near seams: rust-orange cooling skin",
+"  float skin = smoothstep(0.30,0.0,edge);",
+"  base = mix(base, vec3(0.28,0.07,0.02), skin*0.45*heat);",
+"",
+"  // lighting: seams as warm light below the plates, plus a faint cool sky key",
+"  vec2 gdir = length(grad)>0.001 ? -normalize(grad) : vec2(0.0);",
+"  vec3 Lseam = normalize(vec3(gdir*0.85, 0.5));",
+"  float seamLight = max(dot(n, Lseam), 0.0);",
+"  vec3 Lkey = normalize(vec3(-0.5, 0.65, 0.65));",
+"  float key = max(dot(n, Lkey), 0.0);",
+"  vec3 Hh = normalize(Lkey + vec3(0.0,0.0,1.0));",
+"  float spec = pow(max(dot(n,Hh),0.0), 28.0);",
+"",
+"  vec3 warm = vec3(1.0,0.38,0.07);",
+"  vec3 col = base * (0.35 + 0.9*key);",
+"  col += base * warm * seamLight * (2.5*mid + 1.1*wide) * (0.6+heat);",
+"  col += warm * 0.22 * wide * heat;                      // spill on plate tops",
+"  col += vec3(0.35,0.42,0.55) * spec * 0.12 * (1.0-core); // cool rim glint",
+"  col += vec3(1.0,0.45,0.1) * pow(max(dot(n,Lseam),0.0),6.0) * mid * 0.45;",
+"",
+"  // add the molten channel on top",
+"  col = mix(col, molten, clamp(core*1.05,0.0,1.0));",
+"  col += molten * 0.35 * mid;",
+"",
+"  // volumetric heat bloom around hottest regions",
+"  col += vec3(1.0,0.35,0.06) * (cluster*0.16 + cursor*0.12 + burst*0.35) * (0.5+wide);",
+"",
+"  // rising embers in front, three depth layers",
+"  float em = embers(uv,aspect,0.0)*1.0 + embers(uv,aspect,1.0)*0.75 + embers(uv,aspect,2.0)*0.5;",
+"  col += vec3(1.0,0.55,0.15)*em*1.8;",
+"",
+"  // smoke haze drifting up from the cluster",
+"  float haze = fbm(vec2(q.x*2.0, q.y*1.4 - uT*0.1)+3.0);",
+"  col = mix(col, col*0.8 + vec3(0.12,0.05,0.025)*haze, 0.35*smoothstep(-0.2,0.5,q.y+0.1));",
+"",
+"  // vignette, exposure, tone map",
+"  float vig = smoothstep(1.25, 0.25, length(q*vec2(0.85,1.15)));",
+"  col *= mix(0.55, 1.05, vig);",
+"  col = 1.0 - exp(-col*1.35);",
+"  col = pow(col, vec3(0.9));",
+"  col += (h21(gl_FragCoord.xy+uT)-0.5)*0.012;",
+"  gl_FragColor = vec4(col,1.0);",
+"}"
+].join("\n");
+
+var canvas = document.getElementById('c');
+var gl = canvas.getContext('webgl', {antialias:false, alpha:false, preserveDrawingBuffer:true}) || canvas.getContext('experimental-webgl');
+if(!gl){ document.getElementById('fallback').style.display='flex'; return; }
+
+function sh(type, src){
+  var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ console.error(gl.getShaderInfoLog(s)); }
+  return s;
+}
+var prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ console.error(gl.getProgramInfoLog(prog)); }
+gl.useProgram(prog);
+
+var buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+var loc = gl.getAttribLocation(prog, 'a');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+var uT = gl.getUniformLocation(prog,'uT'), uR = gl.getUniformLocation(prog,'uR'),
+    uM = gl.getUniformLocation(prog,'uM'), uB = gl.getUniformLocation(prog,'uB');
+
+var mx = 0.62, my = 0.5, mActive = 0, burst = 0, tm = 12.0;
+var quality = 0.8;
+
+function resize(){
+  var dpr = Math.min(window.devicePixelRatio||1, 1.5) * quality;
+  var w = Math.max(2, Math.floor(window.innerWidth*dpr)), h = Math.max(2, Math.floor(window.innerHeight*dpr));
+  if(canvas.width!==w || canvas.height!==h){ canvas.width = w; canvas.height = h; }
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+window.addEventListener('resize', resize);
+
+function setPointer(cx, cy){
+  mx = cx/window.innerWidth; my = 1 - cy/window.innerHeight; mActive = 1;
+}
+window.addEventListener('pointermove', function(e){ setPointer(e.clientX, e.clientY); });
+window.addEventListener('pointerdown', function(e){ setPointer(e.clientX, e.clientY); burst = 1; });
+
+function draw(){
+  resize();
+  gl.uniform1f(uT, tm);
+  gl.uniform2f(uR, canvas.width, canvas.height);
+  gl.uniform3f(uM, mx, my, mActive);
+  gl.uniform1f(uB, burst);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+draw(); // synchronous first frame
+
+var last = performance.now(), slow = 0;
+function frame(now){
+  var dt = Math.min((now-last)/1000, 0.1); last = now;
+  tm += dt;
+  burst *= Math.pow(0.12, dt);
+  mActive *= Math.pow(0.5, dt*0.35) ;
+  if(mActive < 0.02) mActive = 0;
+  // adaptive quality
+  if(dt > 0.045){ slow++; if(slow>20 && quality>0.45){ quality -= 0.1; slow = 0; } } else if(slow>0) slow--;
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
