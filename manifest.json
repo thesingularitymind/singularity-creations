@@ -17,24 +17,10 @@
       "contentType": "application/javascript; charset=utf-8",
       "updatedAt": "2026-12-27T15:07:23.177Z"
     },
-    "projects/city-wikis/assets/cover-louisville.png": {
-      "path": "projects/city-wikis/assets/cover-louisville.png",
-      "sha256": "e6cdf313359f1f572cbcc02be6ccb1d2dca56766feaaae2291d162cb2d1c40a7",
-      "bytes": 561063,
-      "contentType": "image/png",
-      "updatedAt": "2026-12-27T15:07:23.177Z"
-    },
     "projects/city-wikis/assets/hand-drawn-town-map.png": {
       "path": "projects/city-wikis/assets/hand-drawn-town-map.png",
       "sha256": "f6f8d5e77c0219a1447d8eaadfd3b6669f3f1312ab807c4aefd6231005eab81c",
       "bytes": 629559,
-      "contentType": "image/png",
-      "updatedAt": "2026-12-27T15:07:23.177Z"
-    },
-    "projects/city-wikis/assets/louisville-map.png": {
-      "path": "projects/city-wikis/assets/louisville-map.png",
-      "sha256": "250aae5d8b4650fccdefb8aec1050411e60447e6ca23763c98e0a3211fbc3284",
-      "bytes": 649213,
       "contentType": "image/png",
       "updatedAt": "2026-12-27T15:07:23.177Z"
     },
@@ -521,20 +507,6 @@
       "contentType": "image/png",
       "updatedAt": "2026-12-27T15:07:23.177Z"
     },
-    "previews/game-2026-12-21-8uxs.png": {
-      "path": "previews/game-2026-12-21-8uxs.png",
-      "sha256": "f572d8bfba7275444eb316dd95ad20935d71fb08d87737c224cafec40b34a93e",
-      "bytes": 611636,
-      "contentType": "image/png",
-      "updatedAt": "2026-12-27T15:07:23.177Z"
-    },
-    "previews/world-2026-12-21-iirv.png": {
-      "path": "previews/world-2026-12-21-iirv.png",
-      "sha256": "a559725a2609eb4a5beec116a59fc5e3eb10c7f546aee23f6e4f72c4a0d5662f",
-      "bytes": 866240,
-      "contentType": "image/png",
-      "updatedAt": "2026-12-27T15:07:23.177Z"
-    },
     "previews/world-2026-12-22-1z49.png": {
       "path": "previews/world-2026-12-22-1z49.png",
       "sha256": "d1bc44d9af75c9a30e48b31c6e7ae5efd8bf6c042c0d985fd72b6c8d2d90ff2d",
@@ -561,13 +533,6 @@
       "sha256": "26d88660a53d04b4d65591d01469da5ed943e1dc9ef5b73db6eb492033d0ec03",
       "bytes": 1870090,
       "contentType": "image/png",
-      "updatedAt": "2026-12-27T15:07:23.177Z"
-    },
-    "pieces/game-2026-12-21-8uxs/html.html": {
-      "path": "pieces/game-2026-12-21-8uxs/html.html",
-      "sha256": "3a70a637abaafb01ac9d0453d3fdc13d38a2a26839b2a202058d513662c127a0",
-      "bytes": 889210,
-      "contentType": "text/html; charset=utf-8",
       "updatedAt": "2026-12-27T15:07:23.177Z"
     },
     "pieces/art-2026-12-20-qvrd/image.png": {
@@ -681,15 +646,6 @@
         "contentType": "image/png",
         "sha256": "26d88660a53d04b4d65591d01469da5ed943e1dc9ef5b73db6eb492033d0ec03",
         "bytes": 1870090
-      }
-    },
-    "game-2026-12-21-8uxs": {
-      "html": {
-        "key": "pieces/game-2026-12-21-8uxs/html.html",
-        "dataUriMime": null,
-        "contentType": "text/html; charset=utf-8",
-        "sha256": "3a70a637abaafb01ac9d0453d3fdc13d38a2a26839b2a202058d513662c127a0",
-        "bytes": 889210
       }
     },
     "art-2026-12-20-qvrd": {
