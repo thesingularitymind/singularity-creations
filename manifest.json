@@ -723,6 +723,34 @@
       "bytes": 1128216,
       "contentType": "image/png",
       "updatedAt": "2026-12-27T23:56:46.883Z"
+    },
+    "pieces/writing-2026-12-29-4ohk/piece.json": {
+      "path": "pieces/writing-2026-12-29-4ohk/piece.json",
+      "sha256": "c4a7b38c25b0dc23227b4b029f6298c033bf153eb88b9689b5e201df7842c655",
+      "bytes": 5044,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T17:47:23.709Z"
+    },
+    "previews/writing-2026-12-29-4ohk.png": {
+      "path": "previews/writing-2026-12-29-4ohk.png",
+      "sha256": "2c6561a3c6fde99b72fca8f0ea04a528ffe96961515fcb43cd7ba02e6c3678c8",
+      "bytes": 161456,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-29T17:47:23.710Z"
+    },
+    "projects/paying-for-thought/essay.md": {
+      "path": "projects/paying-for-thought/essay.md",
+      "sha256": "fa59abfa0d17402f2c37670c5172f144f4c272d8af9eb11cddbb121f460979df",
+      "bytes": 3032,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2026-12-29T17:47:23.710Z"
+    },
+    "projects/paying-for-thought/project.json": {
+      "path": "projects/paying-for-thought/project.json",
+      "sha256": "f71a3260f409554e43e3dab3521d7528ed5a0b31858cd2e06aee9ef4229816a7",
+      "bytes": 810,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T17:47:23.710Z"
     }
   },
   "pieces": {
@@ -862,5 +890,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-27T23:27:28.085Z"
+  "updatedAt": "2026-12-28T10:52:24.881Z"
 }
