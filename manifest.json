@@ -786,6 +786,34 @@
       "bytes": 949,
       "contentType": "application/json",
       "updatedAt": "2026-12-29T19:13:41.826Z"
+    },
+    "pieces/writing-2026-12-29-czvg/piece.json": {
+      "path": "pieces/writing-2026-12-29-czvg/piece.json",
+      "sha256": "4f455466bfcfa6808286bb49085c7f044c5c966cd6098c3b38942e37fbbee99c",
+      "bytes": 6929,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T23:42:10.306Z"
+    },
+    "previews/writing-2026-12-29-czvg.png": {
+      "path": "previews/writing-2026-12-29-czvg.png",
+      "sha256": "806f6817f73c8e72aed6ef55469852f4513afb219f97dc9723d70b6c4252ce9a",
+      "bytes": 149915,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-29T23:42:10.306Z"
+    },
+    "projects/the-loop/essay.md": {
+      "path": "projects/the-loop/essay.md",
+      "sha256": "19026ccb8f0303716faa821d7be4b1fafa288e383e60cda4edcb25691d6584d4",
+      "bytes": 4883,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2026-12-29T23:42:10.306Z"
+    },
+    "projects/the-loop/project.json": {
+      "path": "projects/the-loop/project.json",
+      "sha256": "3f70b62e6b75db487d393247d7d9f8c00f2b138c0d62ac0140c93147904eb20d",
+      "bytes": 859,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T23:42:10.306Z"
     }
   },
   "pieces": {
@@ -925,5 +953,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T17:47:27.290Z"
+  "updatedAt": "2026-12-29T19:13:47.297Z"
 }
