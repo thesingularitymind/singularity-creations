@@ -751,6 +751,41 @@
       "bytes": 810,
       "contentType": "application/json",
       "updatedAt": "2026-12-29T17:47:23.710Z"
+    },
+    "pieces/art-2026-12-29-0z6n/imageDataUri.png": {
+      "path": "pieces/art-2026-12-29-0z6n/imageDataUri.png",
+      "sha256": "d493ddabdf4cd310262916f0bf0c195e0e8c089a7a968798f30408f840ed4205",
+      "bytes": 354722,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-29T19:13:41.825Z"
+    },
+    "pieces/art-2026-12-29-0z6n/piece.json": {
+      "path": "pieces/art-2026-12-29-0z6n/piece.json",
+      "sha256": "43f7710b105d1dfe5f952bf57c72a8de244e903425ed0f222fcafe334da612f3",
+      "bytes": 2226,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T19:13:41.825Z"
+    },
+    "previews/art-2026-12-29-0z6n.png": {
+      "path": "previews/art-2026-12-29-0z6n.png",
+      "sha256": "d493ddabdf4cd310262916f0bf0c195e0e8c089a7a968798f30408f840ed4205",
+      "bytes": 354722,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-29T19:13:41.826Z"
+    },
+    "projects/obsidian-plateau/assets/plateau-dusk.png": {
+      "path": "projects/obsidian-plateau/assets/plateau-dusk.png",
+      "sha256": "d493ddabdf4cd310262916f0bf0c195e0e8c089a7a968798f30408f840ed4205",
+      "bytes": 354722,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-29T19:13:41.826Z"
+    },
+    "projects/obsidian-plateau/project.json": {
+      "path": "projects/obsidian-plateau/project.json",
+      "sha256": "976bdd1b0bdfd5e178f65d65b0372e02ee2edfb1710e4ce3dd342f7c9b5bb2fe",
+      "bytes": 949,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-29T19:13:41.826Z"
     }
   },
   "pieces": {
@@ -890,5 +925,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T10:52:24.881Z"
+  "updatedAt": "2026-12-29T17:47:27.290Z"
 }
