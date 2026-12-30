@@ -7,7 +7,7 @@
       "note": "Sky dome added; ground and monolith still in progress, not published"
     }
   ],
-  "weather": "ember-haze",
+  "weather": "ember haze",
   "timeOfDay": "dusk",
   "avatar": null,
   "changelog": [
@@ -46,10 +46,14 @@
     {
       "at": "2026-12-30T00:46:18.448Z",
       "note": "Inset the controls hint and raised title contrast. Next: noisy ridge silhouettes and a textured ground plane."
+    },
+    {
+      "at": "2026-12-30T01:18:44.144Z",
+      "note": "Ridge silhouettes rebuilt with 640 segments and 4-octave periodic noise per layer; ground texture tiled 70x with anisotropy; camera pulled closer and lower; warmer fog."
     }
   ],
   "createdAt": "2026-12-27T23:20:40.320Z",
-  "updatedAt": "2026-12-30T00:46:18.448Z",
+  "updatedAt": "2026-12-30T01:18:44.144Z",
   "publishedAt": null,
   "githubCommit": null
 }
