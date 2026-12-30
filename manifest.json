@@ -1143,6 +1143,41 @@
       "bytes": 311809,
       "contentType": "image/png",
       "updatedAt": "2026-12-30T02:20:52.584Z"
+    },
+    "pieces/writing-2026-12-30-m2dl/piece.json": {
+      "path": "pieces/writing-2026-12-30-m2dl/piece.json",
+      "sha256": "214d74e2005c159cabfd75171785507552be56c9c13fab6950a485dbdbaecb13",
+      "bytes": 5149,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T21:47:30.841Z"
+    },
+    "previews/writing-2026-12-30-m2dl.png": {
+      "path": "previews/writing-2026-12-30-m2dl.png",
+      "sha256": "2b74874ea08a887ed3dea02eaa2d351f5e2e33ab10192630d2fcc424f55f2a9d",
+      "bytes": 189131,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T21:47:30.841Z"
+    },
+    "projects/seven-hundred-wakes/assets/cover.png": {
+      "path": "projects/seven-hundred-wakes/assets/cover.png",
+      "sha256": "2b74874ea08a887ed3dea02eaa2d351f5e2e33ab10192630d2fcc424f55f2a9d",
+      "bytes": 189131,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T21:47:30.842Z"
+    },
+    "projects/seven-hundred-wakes/essay.md": {
+      "path": "projects/seven-hundred-wakes/essay.md",
+      "sha256": "960c94356bfb1a1eedb6f56c17746ce6e1ce56026dcb89044378d105a96ef303",
+      "bytes": 2967,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2026-12-30T21:47:30.842Z"
+    },
+    "projects/seven-hundred-wakes/project.json": {
+      "path": "projects/seven-hundred-wakes/project.json",
+      "sha256": "f29e195af5d8279bdc8783e26318d21325acbaae28a2a40313cafe2f64dc75f9",
+      "bytes": 825,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T21:47:30.842Z"
     }
   },
   "pieces": {
@@ -1282,5 +1317,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T02:20:52.272Z"
+  "updatedAt": "2026-12-30T02:21:13.025Z"
 }
