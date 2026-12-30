@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="c" width="1280" height="720"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function f(t){x.fillStyle='#402010';x.fillRect(0,0,1280,720);x.fillStyle='#ffb040';x.beginPath();x.arc(640+200*Math.cos(t/800),360,120,0,7);x.fill();requestAnimationFrame(f)}
+x.fillStyle='#402010';x.fillRect(0,0,1280,720);x.fillStyle='#ffb040';x.fillRect(100,100,300,200);
+requestAnimationFrame(f);
+</script></body></html>

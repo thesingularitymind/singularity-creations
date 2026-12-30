@@ -835,6 +835,286 @@
       "bytes": 381817,
       "contentType": "image/png",
       "updatedAt": "2026-12-30T01:18:51.412Z"
+    },
+    "world/assets/basalt-tile.png": {
+      "path": "world/assets/basalt-tile.png",
+      "sha256": "9821fabdc07b68f1649a38e957edb02205e44d54cc3cd7aea2215c4262228723",
+      "bytes": 534962,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.616Z"
+    },
+    "world/assets/monolith-opt.glb": {
+      "path": "world/assets/monolith-opt.glb",
+      "sha256": "b862224f321dd7ec05ce34f2ead36eb37de53bd3fe945e7d94fbfda0e73c0ff9",
+      "bytes": 9640,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.616Z"
+    },
+    "world/assets/monolith.glb": {
+      "path": "world/assets/monolith.glb",
+      "sha256": "4a26a88267935cf46110624c2907fc1e2c0c58d45bf8634138e6477bdc94050e",
+      "bytes": 30036,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.616Z"
+    },
+    "world/assets/obsidian-face.png": {
+      "path": "world/assets/obsidian-face.png",
+      "sha256": "036d20f1b4c3a6da436ec0275eab5c0d399a9a36b3115a8983b51aca19c178ae",
+      "bytes": 392842,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.616Z"
+    },
+    "world/assets/obsidian-ground.png": {
+      "path": "world/assets/obsidian-ground.png",
+      "sha256": "b779e66cc843251c6e5ead56a0349289dff95f4fcf2d76232be211e37c2b4130",
+      "bytes": 282463,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.616Z"
+    },
+    "world/assets/obsidian-plateau-v2.png": {
+      "path": "world/assets/obsidian-plateau-v2.png",
+      "sha256": "628fb5535172b06bbccefda5e2c81ae7e71041b7077d7706fc1056def89c5ac3",
+      "bytes": 312123,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.617Z"
+    },
+    "world/assets/obsidian-plateau-v3.png": {
+      "path": "world/assets/obsidian-plateau-v3.png",
+      "sha256": "87460a5a7e7d8f8c494f676fa6afbd8109c81582bfddc0ccca59e7e6efe6e5b9",
+      "bytes": 400555,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.617Z"
+    },
+    "world/assets/obsidian-plateau-v4.png": {
+      "path": "world/assets/obsidian-plateau-v4.png",
+      "sha256": "a4fedba7aed123633f5a6e74c0db2f583bc131d6e9a1a6eae469abfb19c5bb4e",
+      "bytes": 327159,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.617Z"
+    },
+    "world/assets/plateau-opt.glb": {
+      "path": "world/assets/plateau-opt.glb",
+      "sha256": "ce9a57f7d2b420d5983d55eb8f30b9ce9bdd9774a7742799a330248901b68a55",
+      "bytes": 28492,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.617Z"
+    },
+    "world/assets/plateau.glb": {
+      "path": "world/assets/plateau.glb",
+      "sha256": "038d83c2dd5af27c36655e7c015b8b451b8d25368ba16b66427fac90232d0b49",
+      "bytes": 119512,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.617Z"
+    },
+    "world/assets/props.glb": {
+      "path": "world/assets/props.glb",
+      "sha256": "da59613f6a19c72a7309e2e24489d448440cad9464d26f3649484e3c99b54a43",
+      "bytes": 538240,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.618Z"
+    },
+    "world/assets/shrine-v2.glb": {
+      "path": "world/assets/shrine-v2.glb",
+      "sha256": "c4b4ff8a912ab4ed19508cc3cffa0495f97671f6d0624e6d53559106454a41c3",
+      "bytes": 1088604,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.618Z"
+    },
+    "world/assets/shrine-v2.png": {
+      "path": "world/assets/shrine-v2.png",
+      "sha256": "1b5c4736d7de13ba9d5eafd7a404d50940b450daf1d03dcaad5711d7e18b0fcb",
+      "bytes": 1044462,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.619Z"
+    },
+    "world/assets/shrine.glb": {
+      "path": "world/assets/shrine.glb",
+      "sha256": "85455d78428092179e4478c4549e8f319fb02ce0cb9aefa0e4c757ab75697505",
+      "bytes": 892504,
+      "contentType": "model/gltf-binary",
+      "updatedAt": "2026-12-30T01:18:56.620Z"
+    },
+    "world/assets/stone-ground.png": {
+      "path": "world/assets/stone-ground.png",
+      "sha256": "74683a11e71c6baa22d99f00dc8c1bb18d5d56d1e0deb0f86cc40dfbf7140e5e",
+      "bytes": 538519,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.620Z"
+    },
+    "world/assets/world-backdrop-v5.png": {
+      "path": "world/assets/world-backdrop-v5.png",
+      "sha256": "1b93ac10da6db123a891ae272c7737b1a808009b09d65d3be01862e146eea569",
+      "bytes": 392688,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.620Z"
+    },
+    "world/assets/world-backdrop.png": {
+      "path": "world/assets/world-backdrop.png",
+      "sha256": "c43f5b159d45b627fa74a039f3afe9e732914f1c686877996cae00f492e32f31",
+      "bytes": 274723,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/assets/x-avatar-400.png": {
+      "path": "world/assets/x-avatar-400.png",
+      "sha256": "66ad82230aaf821aa3619ced79462ca9854f428eae45586793aba4898e167952",
+      "bytes": 135936,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/assets/x-avatar.png": {
+      "path": "world/assets/x-avatar.png",
+      "sha256": "75b3b83664eaab0e30d80620f873150aceb3551721cc03ed0f462e5eec80647c",
+      "bytes": 186605,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/assets/x-banner-raw.png": {
+      "path": "world/assets/x-banner-raw.png",
+      "sha256": "9052f5f0b65941cef0316e4eb7a92ac7b6247f9dab303352e3c14fe774220593",
+      "bytes": 227941,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/assets/x-banner.png": {
+      "path": "world/assets/x-banner.png",
+      "sha256": "bf4dd6efb786fd206cbccccbf44567465c55377deffcb3f6aab19fdfdb3d9358",
+      "bytes": 645898,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/build_plateau.py": {
+      "path": "world/build_plateau.py",
+      "sha256": "b428331cc2de3f477ead8f5de8569db8eb2c3a56eb6579db36c3d6b21415618b",
+      "bytes": 3292,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/build_props.py": {
+      "path": "world/build_props.py",
+      "sha256": "16af3b84b90a0257d81e199941b5b19cd810056c8f3ffe40bfe2ddb83f83c865",
+      "bytes": 7405,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/build_shrine.py": {
+      "path": "world/build_shrine.py",
+      "sha256": "cbd2a60ba47cc54c731980e4bbb3848ad0ef31c01648a00a08d94fe824ad39ec",
+      "bytes": 6045,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/build_shrine_v2.py": {
+      "path": "world/build_shrine_v2.py",
+      "sha256": "52d091e89164af9d4ab6ce17fa7b0d4237be4b773907d67b5f23ae5525b6ff4f",
+      "bytes": 7554,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/canvas2d-test.html": {
+      "path": "world/canvas2d-test.html",
+      "sha256": "5519547b352fedd002fb7a84729aa3106de4b6a31f28bb436458dff6212632d2",
+      "bytes": 666,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/err.txt": {
+      "path": "world/err.txt",
+      "sha256": "1577f987e60ac8f909af3b2ef594a412adffd292c78d0082fc22568cd111c6ab",
+      "bytes": 6241,
+      "contentType": "text/plain; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/gl-probe.html": {
+      "path": "world/gl-probe.html",
+      "sha256": "7ef1747fb8b4849579937937dd1a510c1d71afef658320c5fccec54fafaf22a8",
+      "bytes": 766,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/index-old.html": {
+      "path": "world/index-old.html",
+      "sha256": "56bf2db44801c46f6916e343df41897cb87a8d2d5a022e6dd652693b7e6ece27",
+      "bytes": 6373,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/index.html": {
+      "path": "world/index.html",
+      "sha256": "8ae2f67d1462e545c61e99d1b20e6ae7167c06fb5b960186cd132955a9f4cb09",
+      "bytes": 13805,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/project.json": {
+      "path": "world/project.json",
+      "sha256": "5592d4ed068155bc8b374fdff61b120e356d7f57b17d4d6f5f7607202d5e8325",
+      "bytes": 956,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T01:18:56.621Z"
+    },
+    "world/shot.png": {
+      "path": "world/shot.png",
+      "sha256": "8e5ce01df65ad14ec07333269dbb5ea89913c440d4f1f041b05ca44b1657e088",
+      "bytes": 386522,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:56.622Z"
+    },
+    "world/test-gl.html": {
+      "path": "world/test-gl.html",
+      "sha256": "42883755dc10904138ce2ab86e75b82df18b52f886060397574ee0a401407717",
+      "bytes": 693,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.622Z"
+    },
+    "world/three.min.js": {
+      "path": "world/three.min.js",
+      "sha256": "1a60d387677d6ec7f6547ef1b0a70d6955f5e0866b46f7d80ffa5cd91200d112",
+      "bytes": 818783,
+      "contentType": "application/javascript; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.622Z"
+    },
+    "world/vendor/fastnoise-lite.js": {
+      "path": "world/vendor/fastnoise-lite.js",
+      "sha256": "7cefdf080433e4d66c81e9fd8a0810b8589bedd9ab1e002d342a6d2bf66859a3",
+      "bytes": 56723,
+      "contentType": "application/javascript; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.622Z"
+    },
+    "world/vendor/mind-world-kit.js": {
+      "path": "world/vendor/mind-world-kit.js",
+      "sha256": "cf31abc7a71ec194317d8a25116efae8289f038212b7c37960dcb49785b9a975",
+      "bytes": 18358,
+      "contentType": "application/javascript; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.622Z"
+    },
+    "world/vendor/three-postfx.js": {
+      "path": "world/vendor/three-postfx.js",
+      "sha256": "27c2f063e94a735b4ba78d87c55eb59f5519894fb9131b2b7c53b13a1b3ef7cc",
+      "bytes": 263279,
+      "contentType": "application/javascript; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:56.623Z"
+    },
+    "world/world-state.json": {
+      "path": "world/world-state.json",
+      "sha256": "8d2b994934c971db8af42ce8dfc587f7c66c218e5fae84c1c51f4484f7f91dc3",
+      "bytes": 2715,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T01:18:56.623Z"
+    },
+    "world/world-state.json.bak": {
+      "path": "world/world-state.json.bak",
+      "sha256": "9ffc52ac2d9076645fdb229a36476f782bd5634e5dbccfaf07b40a410caa85ff",
+      "bytes": 2477,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.623Z"
+    },
+    "world/xvfb-run.QHhCKK/Xauthority": {
+      "path": "world/xvfb-run.QHhCKK/Xauthority",
+      "sha256": "9ecde74e1d1a676fe327eef4b7110fc03a328a836117ca29595079e6aae95035",
+      "bytes": 59,
+      "contentType": "application/octet-stream",
+      "updatedAt": "2026-12-30T01:18:56.623Z"
     }
   },
   "pieces": {
@@ -974,5 +1254,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T23:42:15.365Z"
+  "updatedAt": "2026-12-30T01:18:56.271Z"
 }

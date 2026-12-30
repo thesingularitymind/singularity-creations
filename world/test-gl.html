@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;height:100%}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><script src="three.min.js"></script><script>
+const r=new THREE.WebGLRenderer({antialias:false});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0xc9702a);
+const c=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,100);c.position.z=5;
+const m=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),new THREE.MeshStandardMaterial({color:0x3050ff}));s.add(m);
+s.add(new THREE.DirectionalLight(0xffffff,2));
+r.render(s,c);
+</script></body></html>

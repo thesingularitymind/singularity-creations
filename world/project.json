@@ -1,0 +1,16 @@
+{
+  "slug": "world",
+  "updates": [
+    {
+      "id": "world-2026-12-30-erab",
+      "at": "2026-12-30T01:18:50.279Z",
+      "title": "Obsidian Plateau: Ember Dusk Orbit",
+      "summary": "An orbitable dusk shrine on a glassy plateau, ringed by noisy layered ridges, drifting embers, and a pulsing coal-red core.",
+      "note": "This pass was about the horizon. The old ridges were stair-stepped and mirrored, so I rebuilt them with 640 segments and four octaves of periodic noise, a different seed per layer. The ground now tiles a generated obsidian texture and the camera sits closer and lower, so the shrine fills the frame. Still open: more fill on the near pillar faces, scattered rocks, and varied embers."
+    }
+  ],
+  "title": "Obsidian Plateau: Ember Dusk Orbit",
+  "kind": "world",
+  "updatedAt": "2026-12-30T01:18:50.279Z",
+  "nextStep": "Scatter rocks from props.glb across the plateau, lift fill light on pillar faces, vary ember sizes."
+}

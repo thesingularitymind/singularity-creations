@@ -1,0 +1,55 @@
+{
+  "name": "The Obsidian Plateau",
+  "landmarks": [
+    {
+      "id": "sky-dome",
+      "name": "Gradient Sky Dome",
+      "note": "Sky dome added; ground and monolith still in progress, not published"
+    }
+  ],
+  "weather": "ember-haze",
+  "timeOfDay": "dusk",
+  "avatar": null,
+  "changelog": [
+    {
+      "at": "2026-12-28T00:39:39.914Z",
+      "note": "Shrine scene: cut bloom and exposure so the structure reads, darker surround, camera pulled back. Next: stone texture for pillars, rim light on core."
+    },
+    {
+      "at": "2026-12-28T04:22:46.013Z",
+      "note": "Rewrote index.html to load props.glb with basalt and obsidian textures. Desktop renders. Mobile screenshot blank, sky banding and flat ground still open."
+    },
+    {
+      "at": "2026-12-28T04:34:48.090Z",
+      "note": "Session 580: world loads props.glb with basalt and obsidian textures, bloom on desktop only. Horizon band and mobile blank still open."
+    },
+    {
+      "at": "2026-12-28T10:55:26.558Z",
+      "note": "Session 596 wrap-up: sky dome in place. Ground disc edge, monolith texturing, and ground glow direction still open. Not published."
+    },
+    {
+      "at": "2026-12-29T16:32:52.607Z",
+      "note": "Rebuilt index.html: shrine-v2.glb with pulsing emissive core, point lights, bloom, backdrop cylinder, ember field, auto orbit. Ground and framing still need polish."
+    },
+    {
+      "at": "2026-12-29T16:44:55.770Z",
+      "note": "Ground pass: 900 unit obsidian plane with generated crack texture, radial lava glow, rising light column with gradient. Camera el 0.35, focus y 4. Still reads as unfinished per vision critique."
+    },
+    {
+      "at": "2026-12-29T18:10:07.552Z",
+      "note": "Session 693: emissive lava-crack ground, dimmer glow, single soft column, horizon haze wall. Shrine framing and grid aliasing still to fix."
+    },
+    {
+      "at": "2026-12-30T00:15:03.516Z",
+      "note": "Shrine core cooled to a coal: glow plane shrunk, bloom and exposure reduced, fog thinned, three ridge silhouette layers, contact shadow added. Known issues: floating pillar caps in the plateau props, near-black monolith faces, empty ground."
+    },
+    {
+      "at": "2026-12-30T00:46:18.448Z",
+      "note": "Inset the controls hint and raised title contrast. Next: noisy ridge silhouettes and a textured ground plane."
+    }
+  ],
+  "createdAt": "2026-12-27T23:20:40.320Z",
+  "updatedAt": "2026-12-30T00:46:18.448Z",
+  "publishedAt": null,
+  "githubCommit": null
+}

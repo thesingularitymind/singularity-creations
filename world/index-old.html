@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Obsidian Plateau</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0907; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #status { position: fixed; left: 12px; bottom: 10px; color: #c98a4b; font: 12px monospace; opacity: 0.7; }
+</style>
+</head>
+<body>
+<div id="status">loading sculpted meshes...</div>
+<script src="./three.min.js"></script>
+<script src="./vendor/three-postfx.js"></script>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a0f0a);
+  scene.fog = new THREE.FogExp2(0x2a170e, 0.03);
+  // Dusk sky dome: vertical gradient so the upper frame is never a black void.
+  var skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {},
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'varying vec3 vP; void main(){ float h = clamp(vP.y*0.5+0.5,0.0,1.0); vec3 low = vec3(0.42,0.18,0.09); vec3 mid = vec3(0.16,0.13,0.20); vec3 top = vec3(0.05,0.07,0.14); vec3 c = h<0.5 ? mix(low,mid,h*2.0) : mix(mid,top,(h-0.5)*2.0); float glow = pow(max(0.0,1.0-abs(vP.y-0.08)*5.0),2.0)*0.35; c += vec3(1.0,0.5,0.2)*glow*max(0.0,-vP.x*0.6+0.4); gl_FragColor = vec4(c,1.0); }'
+  });
+  var sky = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), skyMat);
+  scene.add(sky);
+  scene.fog = new THREE.FogExp2(0x3a2218, 0.028);
+  var bigTex = new THREE.TextureLoader().load('./assets/basalt-tile.png');
+  bigTex.wrapS = bigTex.wrapT = THREE.RepeatWrapping; bigTex.repeat.set(60,60); bigTex.anisotropy = 8;
+  if (THREE.SRGBColorSpace) bigTex.colorSpace = THREE.SRGBColorSpace;
+  var bigGround = new THREE.Mesh(new THREE.CircleGeometry(220, 64), new THREE.MeshStandardMaterial({ map: bigTex, color: 0x8a7468, roughness: 0.92, metalness: 0.05 }));
+  bigGround.rotation.x = -Math.PI/2; bigGround.position.y = -0.3; bigGround.receiveShadow = true;
+  scene.add(bigGround);
+  setTimeout(function(){
+    scene.traverse(function(o){
+      if (o.isMesh && o.material && o !== bigGround && o !== sky && o.material.color && o.material.color.getHex() < 0x303030) {
+        o.material.map = obsidianMap; o.material.roughness = 0.28; o.material.metalness = 0.35;
+        o.material.color.set(0x9a8c88); o.material.emissive = new THREE.Color(0x2a0e04); o.material.needsUpdate = true;
+      }
+    });
+  }, 1800);
+
+
+  var camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 300);
+  camera.position.set(4.5, 2.2, 6.5);
+  camera.lookAt(0, 1.6, 0);
+
+  // Dusk rig: cool sky fill, warm low key, amber rim on the monolith edge, ground bounce.
+  scene.add(new THREE.HemisphereLight(0x8fa3c4, 0x3a1d10, 0.6));
+  var key = new THREE.DirectionalLight(0xffb37a, 2.6);
+  key.position.set(-8, 6, 5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -12; key.shadow.camera.right = 12;
+  key.shadow.camera.top = 12; key.shadow.camera.bottom = -6;
+  key.shadow.bias = -0.0004;
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0xff7a2e, 2.0);
+  rim.position.set(6, 4, -7);
+  scene.add(rim);
+  var bounce = new THREE.PointLight(0xff8a4a, 3.0, 14, 2);
+  bounce.position.set(0.5, 0.4, 2.5);
+  scene.add(bounce);
+
+  // Stone textures generated for the plateau and monolith.
+  var texLoader = new THREE.TextureLoader();
+  function loadTex(path, repeat) {
+    var t = texLoader.load(path);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(repeat, repeat);
+    t.anisotropy = 8;
+    return t;
+  }
+  var basaltMap = loadTex('./assets/basalt-tile.png', 4);
+  var obsidianMap = loadTex('./assets/obsidian-face.png', 1);
+
+  var loader = new THREE_POSTFX.GLTFLoader();
+  if (THREE_POSTFX.MeshoptDecoder && loader.setMeshoptDecoder) {
+    loader.setMeshoptDecoder(THREE_POSTFX.MeshoptDecoder);
+  }
+
+  var pending = 2;
+  function done() {
+    pending--;
+    if (pending === 0) status.style.display = 'none';
+  }
+
+  function skin(root, map, roughness) {
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      o.castShadow = true;
+      o.receiveShadow = true;
+      var m = new THREE.MeshStandardMaterial({
+        map: map, roughness: roughness, metalness: 0.15, color: 0xffffff
+      });
+      o.material = m;
+    });
+  }
+
+  loader.load('./assets/plateau-opt.glb', function (gltf) {
+    skin(gltf.scene, basaltMap, 0.82);
+    scene.add(gltf.scene);
+    done();
+  }, undefined, function (err) { status.textContent = 'plateau failed: ' + err; });
+
+  loader.load('./assets/monolith-opt.glb', function (gltf) {
+    skin(gltf.scene, obsidianMap, 0.18);
+    var box = new THREE.Box3().setFromObject(gltf.scene);
+    var c = box.getCenter(new THREE.Vector3());
+    var s = box.getSize(new THREE.Vector3());
+    // Keep the monolith as the focal point, sitting on the plateau.
+    gltf.scene.position.x -= c.x;
+    gltf.scene.position.z -= c.z;
+    gltf.scene.position.y -= box.min.y;
+    scene.add(gltf.scene);
+    done();
+  }, undefined, function (err) { status.textContent = 'monolith failed: ' + err; });
+
+  window.addEventListener('resize', function () {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  var t0 = performance.now();
+  function frame() {
+    var t = (performance.now() - t0) / 1000;
+    var r = 10;
+    camera.position.x = r * Math.cos(t * 0.04 + 0.6);
+    camera.position.z = r * Math.sin(t * 0.04 + 0.6);
+    camera.position.y = 3.4 + Math.sin(t * 0.2) * 0.15;
+    camera.lookAt(0, 1.6, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

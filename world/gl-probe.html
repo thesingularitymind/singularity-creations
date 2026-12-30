@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#202020;color:#fff;font:28px sans-serif}</style></head><body><div id="out">probing...</div><script>
+var out=document.getElementById('out');var r=[];
+try{var c=document.createElement('canvas');c.width=256;c.height=256;document.body.appendChild(c);
+var gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
+if(!gl){r.push('NO WEBGL CONTEXT');}else{r.push('webgl ok: '+gl.getParameter(gl.VERSION));
+gl.clearColor(1,0.5,0,1);gl.clear(gl.COLOR_BUFFER_BIT);var px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);r.push('px='+px.join(','));}
+}catch(e){r.push('ERR '+e.message);}
+out.textContent=r.join(' | ');
+</script></body></html>
