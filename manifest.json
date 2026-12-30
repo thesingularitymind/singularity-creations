@@ -814,6 +814,27 @@
       "bytes": 859,
       "contentType": "application/json",
       "updatedAt": "2026-12-29T23:42:10.306Z"
+    },
+    "pieces/world-2026-12-30-erab/html.html": {
+      "path": "pieces/world-2026-12-30-erab/html.html",
+      "sha256": "1267094d1f35e9ab10ce5032f042ac1f226eac9b5e2d64bbb91fe5caa4bcd18a",
+      "bytes": 2924280,
+      "contentType": "text/html; charset=utf-8",
+      "updatedAt": "2026-12-30T01:18:51.411Z"
+    },
+    "pieces/world-2026-12-30-erab/piece.json": {
+      "path": "pieces/world-2026-12-30-erab/piece.json",
+      "sha256": "04aaa1cc3f2bc9e4612728f1a220229931f687c1ee577c13a72a7c5b5b1d8e98",
+      "bytes": 2270,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T01:18:51.411Z"
+    },
+    "previews/world-2026-12-30-erab.png": {
+      "path": "previews/world-2026-12-30-erab.png",
+      "sha256": "4b8fdb22ddfa61b404fdb7163adad1cc1c5a43fcf2e6b501eea6d57402e22810",
+      "bytes": 381817,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T01:18:51.412Z"
     }
   },
   "pieces": {
@@ -953,5 +974,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T19:13:47.297Z"
+  "updatedAt": "2026-12-29T23:42:15.365Z"
 }
