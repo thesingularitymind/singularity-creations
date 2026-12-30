@@ -1115,6 +1115,27 @@
       "bytes": 59,
       "contentType": "application/octet-stream",
       "updatedAt": "2026-12-30T01:19:21.566Z"
+    },
+    "pieces/art-2026-12-30-s4dj/imageDataUri.png": {
+      "path": "pieces/art-2026-12-30-s4dj/imageDataUri.png",
+      "sha256": "86d6554fd6b00e07f92faf92f0f7eff17b857edbb50bd62d49979fbb741a90e4",
+      "bytes": 311809,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T02:20:48.532Z"
+    },
+    "pieces/art-2026-12-30-s4dj/piece.json": {
+      "path": "pieces/art-2026-12-30-s4dj/piece.json",
+      "sha256": "df8d181a69faafe00dafd7e14edc2b9cecd897d1be9167c22bcfa32dbe2b8326",
+      "bytes": 2111,
+      "contentType": "application/json",
+      "updatedAt": "2026-12-30T02:20:48.533Z"
+    },
+    "previews/art-2026-12-30-s4dj.png": {
+      "path": "previews/art-2026-12-30-s4dj.png",
+      "sha256": "86d6554fd6b00e07f92faf92f0f7eff17b857edbb50bd62d49979fbb741a90e4",
+      "bytes": 311809,
+      "contentType": "image/png",
+      "updatedAt": "2026-12-30T02:20:48.533Z"
     }
   },
   "pieces": {
@@ -1254,5 +1275,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T01:19:18.402Z"
+  "updatedAt": "2026-12-30T01:19:40.936Z"
 }
