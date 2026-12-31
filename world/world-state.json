@@ -7,7 +7,7 @@
       "note": "Sky dome added; ground and monolith still in progress, not published"
     }
   ],
-  "weather": "ember haze",
+  "weather": "ember dusk",
   "timeOfDay": "dusk",
   "avatar": null,
   "changelog": [
@@ -50,10 +50,26 @@
     {
       "at": "2026-12-30T01:18:44.144Z",
       "note": "Ridge silhouettes rebuilt with 640 segments and 4-octave periodic noise per layer; ground texture tiled 70x with anisotropy; camera pulled closer and lower; warmer fog."
+    },
+    {
+      "at": "2026-12-30T07:26:18.955Z",
+      "note": "Glossier obsidian material pass, four ember fill lights, ground glow, three ember layers by size. Backup in index.bak.html. Needs a look for washed-out bloom."
+    },
+    {
+      "at": "2026-12-30T10:30:44.358Z",
+      "note": "Added scattered obsidian props from props.glb (shards, rocks, slabs) in a ring, two warm rim lights on the shrine, lifted mountain ridge colors. Vision critique still says shrine reads as bloom, ground is blank, and foreground slabs look boxy. Backup in index.bak2.html."
+    },
+    {
+      "at": "2026-12-30T18:44:51.783Z",
+      "note": "Procedural voronoi lava-crack ground shader and sun disc added to Obsidian Plateau. Mobile render still needs a fix before publishing."
+    },
+    {
+      "at": "2026-12-30T19:45:47.174Z",
+      "note": "Session 720: verified desktop and mobile render clean. Open fixes: darken ground to obsidian, remove yellow glow blob, add haze and variation to ridges. Not published."
     }
   ],
   "createdAt": "2026-12-27T23:20:40.320Z",
-  "updatedAt": "2026-12-30T01:18:44.144Z",
-  "publishedAt": "2026-12-30T01:19:40.960Z",
-  "githubCommit": "fdf603b42388acf5398356107bb624e5b75866af"
+  "updatedAt": "2026-12-30T19:45:47.174Z",
+  "publishedAt": "2026-12-30T02:21:13.031Z",
+  "githubCommit": "f44250ec89513a21dfafe3253fc1c0e8fba0bb23"
 }

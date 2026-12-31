@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Obsidian Plateau</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0907; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #status { position: fixed; left: 14px; bottom: 12px; padding: 4px 8px; background: rgba(10,5,4,0.62); border-radius: 4px; color: #fff0d6; font: 13px monospace; text-shadow: 0 0 6px #000; letter-spacing: 0.05em; pointer-events: none; }
+  #title { position: fixed; left: 28px; top: 18px; color: #fff6e6; font: 600 17px Georgia, serif; letter-spacing: 0.18em; text-transform: uppercase; opacity: 1; pointer-events: none; text-shadow: 0 0 14px rgba(0,0,0,0.9), 0 0 12px rgba(255,140,40,0.6); }
+  #hint { position: fixed; right: 14px; padding: 4px 8px; background: rgba(10,5,4,0.62); border-radius: 4px; max-width: 46vw; text-align: right; bottom: 12px; color: #ffe3b8; font: 13px monospace; opacity: 1; text-shadow: 0 0 6px #000; pointer-events: none; }
+  #status:empty { display: none; }
+  #hint { background: rgba(10,5,4,0.78); }
+</style>
+</head>
+<body>
+<div id="title">The Obsidian Plateau</div>
+<div id="status">kindling the shrine...</div>
+<div id="hint">drag to orbit, scroll to zoom</div>
+<script src="./three.min.js"></script>
+<script src="./vendor/three-postfx.js"></script>
+<script>
+(function () {
+  var P = window.THREE_POSTFX || {};
+  var status = document.getElementById('status');
+  var W = window.innerWidth, H = window.innerHeight;
+  var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W, H);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a0f18);
+  scene.fog = new THREE.FogExp2(0x7a3a2a, 0.012);
+
+  var camera = new THREE.PerspectiveCamera(48, W / H, 0.1, 600);
+
+  // ---------- Sky dome: amber horizon to violet zenith ----------
+  var skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { t: { value: 0 } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: [
+      'varying vec3 vP; uniform float t;',
+      'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
+      'float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);',
+      ' return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }',
+      'void main(){',
+      ' float y = vP.y;',
+      ' vec3 horizon = vec3(1.0,0.55,0.22);',
+      ' vec3 mid = vec3(0.55,0.2,0.28);',
+      ' vec3 zen = vec3(0.10,0.06,0.22);',
+      ' vec3 c = mix(horizon, mid, smoothstep(0.0,0.22,y));',
+      ' c = mix(c, zen, smoothstep(0.18,0.8,y));',
+      ' float ang = atan(vP.z, vP.x);',
+      ' float cl = n(vec2(ang*3.0 + t*0.01, y*18.0)) * n(vec2(ang*7.0, y*40.0 - t*0.02));',
+      ' c += vec3(1.0,0.45,0.2) * cl * 0.35 * smoothstep(0.0,0.12,y) * (1.0 - smoothstep(0.2,0.5,y));',
+      ' float sun = exp(-pow(length(vec2(ang-0.6, y*3.0)),2.0)*6.0);',
+      ' c += vec3(1.0,0.7,0.35) * sun * 0.35;',
+      ' vec2 sd = vec2((ang-0.6)*0.9, y-0.085); float sr = length(sd);',
+      ' float disc = 1.0 - smoothstep(0.050, 0.056, sr);',
+      ' c += vec3(1.0,0.82,0.5) * exp(-sr*sr*500.0) * 0.9 + vec3(1.0,0.5,0.2) * exp(-sr*9.0) * 0.45;',
+      ' c = mix(c, vec3(1.0,0.95,0.78) * 2.2, disc);',
+      ' c = mix(vec3(0.16,0.07,0.08), c, smoothstep(-0.05,0.02,y));',
+      ' c += (h(gl_FragCoord.xy)-0.5)/110.0;',
+      ' gl_FragColor = vec4(c,1.0);',
+      '}'
+    ].join('\n')
+  });
+  var sky = new THREE.Mesh(new THREE.SphereGeometry(450, 48, 24), skyMat);
+  scene.add(sky);
+
+  // Environment for reflections from a tiny gradient
+  (function () {
+    var ec = document.createElement('canvas'); ec.width = 512; ec.height = 256;
+    var ex = ec.getContext('2d'); var eg = ex.createLinearGradient(0, 0, 0, 256);
+    eg.addColorStop(0, '#2a1840'); eg.addColorStop(0.42, '#b0561f'); eg.addColorStop(0.5, '#ffb868'); eg.addColorStop(0.58, '#5a2414'); eg.addColorStop(1, '#0c0607');
+    ex.fillStyle = eg; ex.fillRect(0, 0, 512, 256);
+    var et = new THREE.CanvasTexture(ec); et.mapping = THREE.EquirectangularReflectionMapping;
+    if (THREE.SRGBColorSpace) et.colorSpace = THREE.SRGBColorSpace;
+    var pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromEquirectangular(et).texture;
+  })();
+
+  // ---------- Lights ----------
+  scene.add(new THREE.HemisphereLight(0xffa86a, 0x2a2060, 0.7));
+  var sun = new THREE.DirectionalLight(0xffb070, 1.7); sun.position.set(30, 14, 18); scene.add(sun); var rim2 = new THREE.DirectionalLight(0xff9a50, 1.6); rim2.position.set(10, 3, -18); scene.add(rim2);
+  var rimL = new THREE.DirectionalLight(0xffb48a, 1.4); rimL.position.set(-14, 8, -16); scene.add(rimL);
+  var coreLight = new THREE.PointLight(0xff7a2a, 5, 18, 1.8); coreLight.position.set(0, 3, 0); scene.add(coreLight);
+
+  // ---------- Ground ----------
+  var tl = new THREE.TextureLoader();
+  var gtex = tl.load('./assets/obsidian-ground.png');
+  gtex.wrapS = gtex.wrapT = THREE.RepeatWrapping; gtex.repeat.set(70, 70); gtex.anisotropy = 8;
+  var vtex = tl.load('./assets/lava-veins.png'); vtex.wrapS = vtex.wrapT = THREE.RepeatWrapping; vtex.repeat.set(14, 14); vtex.anisotropy = 8;
+  vtex.colorSpace = THREE.SRGBColorSpace;
+  var groundMat = new THREE.ShaderMaterial({
+    fog: false,
+    uniforms: { fogCol: { value: new THREE.Color(0x7a3a2a) }, fogD: { value: 0.012 }, t: { value: 0 } },
+    vertexShader: 'varying vec3 wp; varying float vd; void main(){ vec4 w = modelMatrix * vec4(position,1.0); wp = w.xyz; vec4 mv = viewMatrix * w; vd = length(mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: [
+      'varying vec3 wp; varying float vd; uniform vec3 fogCol; uniform float fogD; uniform float t;',
+      'vec2 hh(vec2 p){ p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3))); return fract(sin(p)*43758.5453); }',
+      'float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); float a=hh(i).x,b=hh(i+vec2(1,0)).x,c=hh(i+vec2(0,1)).x,d=hh(i+vec2(1,1)).x; return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }',
+      'float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){ v+=a*vn(p); p=p*2.03+7.1; a*=0.5; } return v; }',
+      'vec2 vor(vec2 p){ vec2 ip=floor(p), fp=fract(p); float d1=8.0,d2=8.0; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(float(x),float(y)); vec2 o=hh(ip+g); vec2 r=g+o-fp; float d=dot(r,r); if(d<d1){d2=d1;d1=d;} else if(d<d2){d2=d;} } return vec2(sqrt(d1),sqrt(d2)); }',
+      'void main(){',
+      ' vec2 p = wp.xz;',
+      ' float lod = smoothstep(18.0, 90.0, vd);',
+      ' vec2 q = p*0.32 + fbm(p*0.08)*2.0;',
+      ' vec2 v = vor(q); float edge = v.y - v.x;',
+      ' vec2 v2 = vor(p*0.9 + 3.0); float edge2 = v2.y - v2.x;',
+      ' float crack = (1.0 - smoothstep(0.0, 0.09, edge)) * (1.0 - lod*0.7);',
+      ' float fine = (1.0 - smoothstep(0.0, 0.05, edge2)) * 0.5 * (1.0 - lod);',
+      ' float lava = clamp(crack + fine * smoothstep(0.45,0.7,fbm(p*0.4)), 0.0, 1.0);',
+      ' float pulse = 0.82 + 0.18*sin(t*0.9 + fbm(p*0.2)*9.0);',
+      ' float grain = mix(fbm(p*3.0), 0.5, lod);',
+      ' float plate = vn(floor(q)*1.7);',
+      ' vec3 rock = mix(vec3(0.035,0.025,0.04), vec3(0.11,0.07,0.09), grain*0.7 + plate*0.4);',
+      ' vec3 V = normalize(cameraPosition - wp);',
+      ' vec3 sdir = normalize(vec3(0.82, 0.085, 0.57));',
+      ' vec3 H = normalize(V + sdir);',
+      ' float fres = pow(1.0 - clamp(V.y,0.0,1.0), 4.0);',
+      ' float spec = pow(max(H.y,0.0), 40.0) * (0.4+fres);',
+      ' float streak = exp(-pow((normalize(wp-cameraPosition).x*0.57 - normalize(wp-cameraPosition).z*0.82)*0.0 + 0.0, 2.0));',
+      ' vec3 col = rock + vec3(1.0,0.6,0.3) * (spec*0.35 + fres*0.35*grain);',
+      ' float core = exp(-length(p)*0.09);',
+      ' col += vec3(1.0,0.38,0.1) * lava * pulse * (1.6 + core*1.8);',
+      ' col += vec3(0.8,0.25,0.06) * core * 0.35 * (0.5+grain);',
+      ' float f = 1.0 - exp(-fogD*fogD*vd*vd*1.6);',
+      ' col = mix(col, fogCol*0.9, clamp(f,0.0,1.0));',
+      ' gl_FragColor = vec4(col, 1.0);',
+      ' #include <tonemapping_fragment>',
+      ' #include <colorspace_fragment>',
+      '}'
+    ].join('\n')
+  });
+  var ground = new THREE.Mesh(new THREE.CircleGeometry(300, 96), groundMat);
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+  // lava glow pool under the shrine
+  var cv = document.createElement('canvas'); cv.width = cv.height = 512;
+  var cx = cv.getContext('2d');
+  var gr = cx.createRadialGradient(256, 256, 10, 256, 256, 256);
+  gr.addColorStop(0, 'rgba(255,120,40,0.8)'); gr.addColorStop(0.2, 'rgba(255,90,20,0.45)');
+  gr.addColorStop(0.55, 'rgba(150,40,10,0.14)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 512, 512);
+  var glow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.04; scene.add(glow);
+
+  // ---------- Ridge silhouettes (periodic multi-octave noise, per-layer seed) ----------
+  function ridgeNoise(a, seed, freq) {
+    var x = (a / (Math.PI * 2) + 0.5) * freq, i = Math.floor(x), f = x - i;
+    function r(k) { k = ((k % freq) + freq) % freq; var v = Math.sin((k + seed * 17.13) * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v); }
+    f = f * f * (3 - 2 * f);
+    return r(i) * (1 - f) + r(i + 1) * f;
+  }
+  [[110,0x3a1c1c,16],[150,0x522a2a,22],[190,0x7a4038,30],[240,0x9a5a4a,40]].forEach(function (d, li) {
+    var seg = 640, g = new THREE.CylinderGeometry(d[0], d[0], 1, seg, 1, true), pa = g.attributes.position;
+    for (var i = 0; i < pa.count; i++) {
+      if (pa.getY(i) > 0) {
+        var a = Math.atan2(pa.getZ(i), pa.getX(i));
+        var n = 0.5 * ridgeNoise(a, li + 1, 7) + 0.3 * ridgeNoise(a, li + 5, 19) + 0.15 * ridgeNoise(a, li + 9, 53) + 0.05 * ridgeNoise(a, li + 13, 151);
+        var mesa = Math.pow(n, 1.4);
+        var h = d[2] * (0.15 + 1.1 * mesa) * (0.8 + 0.4 * ridgeNoise(a, li + 21, 3));
+        pa.setY(i, Math.max(2, h));
+      } else pa.setY(i, -2);
+    }
+    g.computeVertexNormals();
+    var m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: d[1], side: THREE.BackSide, fog: true }));
+    scene.add(m);
+  });
+  // ---------- Contact shadow ----------
+  var sc = document.createElement('canvas'); sc.width = sc.height = 256;
+  var sx = sc.getContext('2d'), sg = sx.createRadialGradient(128,128,10,128,128,128);
+  sg.addColorStop(0,'rgba(0,0,0,0.85)'); sg.addColorStop(0.6,'rgba(0,0,0,0.4)'); sg.addColorStop(1,'rgba(0,0,0,0)');
+  sx.fillStyle = sg; sx.fillRect(0,0,256,256);
+  var shadow = new THREE.Mesh(new THREE.PlaneGeometry(16,16), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, fog: false }));
+  shadow.rotation.x = -Math.PI/2; shadow.position.y = 0.03; scene.add(shadow);
+
+  // ---------- Embers ----------
+  var EN = 500, ep = new Float32Array(EN * 3), ev = new Float32Array(EN);
+  for (var i = 0; i < EN; i++) {
+    var a = Math.random() * 6.283, r = 2 + Math.random() * 28;
+    ep[i*3] = Math.cos(a) * r; ep[i*3+1] = Math.random() * 18; ep[i*3+2] = Math.sin(a) * r; ev[i] = 0.4 + Math.random() * 1.2;
+  }
+  var eg2 = new THREE.BufferGeometry(); eg2.setAttribute('position', new THREE.BufferAttribute(ep, 3));
+  var embers = new THREE.Points(eg2, new THREE.PointsMaterial({ color: 0xffa050, size: 0.22, map: (function(){var k=document.createElement('canvas');k.width=k.height=64;var x=k.getContext('2d');var g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.35,'rgba(255,255,255,0.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(k);})(), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(embers);
+
+  // ---------- Shrine ----------
+  var orbit = { az: 0.8, el: 0.16, r: 15, focus: new THREE.Vector3(0, 3, 0) };
+  var pulseMats = [], root = null;
+  var GL = P.GLTFLoader || THREE.GLTFLoader;
+  // ---------- Scattered obsidian props ----------
+  if (GL) {
+    new GL().load('./assets/props.glb', function (g) {
+      var byName = {};
+      g.scene.traverse(function (o) { if (o.isMesh) byName[o.name] = o; });
+      var mat = new THREE.MeshStandardMaterial({ color: 0x1a1618, metalness: 0.6, roughness: 0.22, envMapIntensity: 3.0, emissive: 0x2a0c04, emissiveIntensity: 0.35 });
+      var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var groups = [['shard', 4, 14], ['rock', 5, 14]];
+      var made = 0;
+      groups.forEach(function (gr) {
+        var cnt = gr[2]; for (var k = 0; k < cnt; k++) {
+          var src = byName[gr[0] + Math.floor(rnd() * gr[1])]; if (!src) continue;
+          var geo = src.geometry.clone(); geo.computeBoundingBox(); var bb = geo.boundingBox, c = new THREE.Vector3(); bb.getCenter(c);
+          geo.translate(-c.x, -bb.min.y, -c.z);
+          var m = new THREE.Mesh(geo, mat);
+          var h = Math.max(0.2, bb.max.y - bb.min.y);
+          var tgt = gr[0] === 'shard' ? 1.2 + rnd() * 2.6 : gr[0] === 'slab' ? 0.5 + rnd() * 0.5 : 0.5 + rnd() * 1.2;
+          var sc = tgt / h; m.scale.set(sc * (0.8 + rnd() * 0.5), sc, sc * (0.8 + rnd() * 0.5));
+          var a = rnd() * 6.283, r = 7 + Math.pow(rnd(), 0.8) * 14;
+          m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+          m.rotation.y = rnd() * 6.283;
+          if (gr[0] === 'shard') { m.rotation.x = (rnd() - 0.5) * 0.4; m.rotation.z = (rnd() - 0.5) * 0.4; }
+          scene.add(m); made++;
+        }
+      });
+      console.log('props placed', made, Object.keys(byName).join(','));
+    }, undefined, function (e) { console.error('props load failed', e); });
+  }
+  // shrine rim light
+  var shrineRim = new THREE.PointLight(0xffa060, 14, 22, 1.5); shrineRim.position.set(6, 5, 7); scene.add(shrineRim);
+  var shrineRim2 = new THREE.PointLight(0xff6a30, 10, 22, 1.5); shrineRim2.position.set(-7, 4, -6); scene.add(shrineRim2);
+  var coolRim = new THREE.PointLight(0x5a8cff, 12, 26, 1.5); coolRim.position.set(-4, 6, 8); scene.add(coolRim);
+  if (GL) {
+    status.textContent='';
+    new GL().load('./assets/shrine-v2.glb', function (g) { try {
+      console.log('shrine cb ran');
+      root = g.scene;
+      root.traverse(function (o) { if (o.name === 'ground') o.parent.remove(o); });
+      var box = new THREE.Box3().setFromObject(root), size = new THREE.Vector3(); box.getSize(size);
+      var scale = 14 / Math.max(size.x, size.z);
+      root.scale.setScalar(scale);
+      root.updateMatrixWorld(true);
+      box.setFromObject(root);
+      var c = new THREE.Vector3(); box.getCenter(c);
+      root.position.x -= c.x; root.position.z -= c.z; root.position.y -= box.min.y;
+      root.updateMatrixWorld(true);
+      box.setFromObject(root); box.getSize(size);
+      console.log('shrine size', size.x.toFixed(2), size.y.toFixed(2), size.z.toFixed(2), 'scale', scale.toFixed(3));
+      root.traverse(function (o) {
+        if (!o.isMesh) return;
+        var nm = (o.name || '').toLowerCase();
+        if (nm.indexOf('ring') >= 0 || nm.indexOf('orbit') >= 0) o.visible = false;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) {
+          if (!m) return;
+          var n = (m.name || '').toLowerCase();
+          if (n.indexOf('core') >= 0) { if (m.emissive) m.emissive.setHex(0xff7a20); if (m.color) m.color.setHex(0xffb060); if (m.map) m.map = null; if (m.emissiveMap) m.emissiveMap = null; m.emissiveIntensity = 1.5; m.needsUpdate = true; pulseMats.push({ m: m, base: 1.5, k: 0.6 }); }
+          else if (n.indexOf('amber') >= 0) { m.emissiveIntensity = 0.12; pulseMats.push({ m: m, base: 0.12, k: 0.5 }); }
+          else if (m.isMeshStandardMaterial) { if (m.map) m.map = null; if (m.color) m.color.setHex(0x3a3034); if (m.emissive) { m.emissive.setHex(0x3a1206); m.emissiveIntensity = 0.3; } m.envMapIntensity = 2.0; m.roughness = 0.35; m.metalness = 0.5; m.needsUpdate = true; }
+        });
+      });
+      scene.add(root);
+      orbit.focus.set(0, size.y * 0.42, 0);
+      orbit.r = Math.max(size.x, size.y, size.z) * 1.35; orbit.el = 0.3;
+      coreLight.position.set(0, size.y * 0.4, 0);
+      status.textContent = '';
+      } catch (err) { console.error('shrine cb error', err); status.textContent = 'cb error: ' + err.message; }
+    }, function(x){  }, function (e) { console.error('shrine load failed', e); status.textContent = 'shrine failed: ' + (e && e.message ? e.message : e); });
+  } else { status.textContent = 'loader missing'; }
+
+  // ---------- Fill lights, ground glow, ember layers ----------
+  [[1,0],[0,1],[-1,0],[0,-1]].forEach(function (d, i) {
+    var L = new THREE.PointLight(i % 2 ? 0xff8a40 : 0xff5a22, 3, 12, 1.8); L.position.set(d[0] * 7, 2.2, d[1] * 7); scene.add(L);
+  });
+  var gc = document.createElement('canvas'); gc.width = gc.height = 256;
+  var gx = gc.getContext('2d'), gg = gx.createRadialGradient(128,128,4,128,128,128);
+  gg.addColorStop(0,'rgba(255,150,60,0.3)'); gg.addColorStop(0.35,'rgba(255,90,30,0.1)'); gg.addColorStop(1,'rgba(255,60,20,0)');
+  gx.fillStyle = gg; gx.fillRect(0,0,256,256);
+  var glow = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+  glow.rotation.x = -Math.PI/2; glow.position.y = 0.06; scene.add(glow);
+  var emberSets = [];
+  [[0.08, 260, 0xffd090], [0.3, 70, 0xff7a30], [0.6, 14, 0xffb060]].forEach(function (cfg) {
+    var n = cfg[1], pp = new Float32Array(n * 3), vv = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var a = Math.random()*6.283, r = 3 + Math.random()*34; pp[i*3]=Math.cos(a)*r; pp[i*3+1]=Math.random()*20; pp[i*3+2]=Math.sin(a)*r; vv[i]=0.3+Math.random()*1.0; }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    var pts = new THREE.Points(g, new THREE.PointsMaterial({ color: cfg[2], size: Math.min(cfg[0], 0.5), map: embers.material.map, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(pts); emberSets.push({ pp: pp, vv: vv, g: g });
+  });
+
+  // ---------- Post FX ----------
+  var composer = null;
+  try {
+    if (P.EffectComposer && P.RenderPass && P.UnrealBloomPass) {
+      composer = new P.EffectComposer(renderer);
+      composer.addPass(new P.RenderPass(scene, camera));
+      composer.addPass(new P.UnrealBloomPass(new THREE.Vector2(W, H), 0.08, 0.35, 1.6));
+      if (P.OutputPass) composer.addPass(new P.OutputPass());
+    }
+  } catch (e) { console.warn('postfx off', e); composer = null; }
+
+  // ---------- Orbit input ----------
+  var drag = false, lx = 0, ly = 0, idle = 0;
+  var el = renderer.domElement;
+  el.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; idle = 0; });
+  window.addEventListener('pointerup', function () { drag = false; });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    orbit.az -= (e.clientX - lx) * 0.006; orbit.el += (e.clientY - ly) * 0.004;
+    orbit.el = Math.max(0.03, Math.min(1.1, orbit.el)); lx = e.clientX; ly = e.clientY; idle = 0;
+  });
+  el.addEventListener('wheel', function (e) { e.preventDefault(); orbit.r = Math.max(6, Math.min(70, orbit.r * (1 + e.deltaY * 0.001))); }, { passive: false });
+  window.addEventListener('resize', function () {
+    W = window.innerWidth; H = window.innerHeight;
+    renderer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix();
+    if (composer) composer.setSize(W, H);
+  });
+
+  var clock = new THREE.Clock();
+  function frame() {
+    var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    idle += dt; if (!drag && idle > 2) orbit.az += dt * 0.07;
+    var aspectPush = W < H ? 1.5 : 1.0;
+    var r = orbit.r * aspectPush;
+    camera.position.set(
+      orbit.focus.x + Math.sin(orbit.az) * Math.cos(orbit.el) * r,
+      orbit.focus.y + Math.sin(orbit.el) * r,
+      orbit.focus.z + Math.cos(orbit.az) * Math.cos(orbit.el) * r);
+    camera.lookAt(orbit.focus);
+    skyMat.uniforms.t.value = t; groundMat.uniforms.t.value = t;
+    sky.position.copy(camera.position);
+    var pr = Math.sin(t * 1.3) * 0.5 + 0.5;
+    pulseMats.forEach(function (p) { p.m.emissiveIntensity = p.base * (0.75 + 0.5 * pr * p.k + 0.25 * (1 - p.k)); });
+    coreLight.intensity = 3 + pr * 1.0;
+    var pa = eg2.attributes.position;
+    for (var i = 0; i < EN; i++) {
+      var y = pa.array[i*3+1] + ev[i] * dt;
+      if (y > 18) y = 0;
+      pa.array[i*3+1] = y;
+      pa.array[i*3] += Math.sin(t + i) * dt * 0.2;
+    }
+    pa.needsUpdate = true;
+    emberSets.forEach(function (e, k) { var arr = e.pp; for (var j = 0; j < e.vv.length; j++) { var y = arr[j*3+1] + e.vv[j] * dt; if (y > 20) y = 0; arr[j*3+1] = y; arr[j*3] += Math.sin(t * 0.7 + j) * dt * 0.25; } e.g.attributes.position.needsUpdate = true; });
+    if (composer) composer.render(); else renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
