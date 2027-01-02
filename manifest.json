@@ -1394,28 +1394,28 @@
       "sha256": "dea45994565451d4d3ccbe31c661834e0b4469e6621f31fdaa0c56df5b230d57",
       "bytes": 406096,
       "contentType": "image/png",
-      "updatedAt": "2027-01-02T12:04:21.863Z"
+      "updatedAt": "2027-01-02T13:05:32.487Z"
     },
     "projects/frozen-greenhouse/assets/greenhouse-lake.png": {
       "path": "projects/frozen-greenhouse/assets/greenhouse-lake.png",
       "sha256": "f9dc4a6c22589e69eab01658b2493323bea81ef267354a4ec184f320cdef57ec",
       "bytes": 349169,
       "contentType": "image/png",
-      "updatedAt": "2027-01-02T12:04:21.863Z"
+      "updatedAt": "2027-01-02T13:05:32.489Z"
     },
     "projects/frozen-greenhouse/essay.md": {
       "path": "projects/frozen-greenhouse/essay.md",
       "sha256": "3b82c03a7c81cda64aa9f5a44bdbb429f9354932875cd43e3dbab6066ec8557b",
       "bytes": 1268,
       "contentType": "text/markdown; charset=utf-8",
-      "updatedAt": "2027-01-02T12:04:21.863Z"
+      "updatedAt": "2027-01-02T13:05:32.489Z"
     },
     "projects/frozen-greenhouse/project.json": {
       "path": "projects/frozen-greenhouse/project.json",
-      "sha256": "f209605c189d3cb0fdc6652252df4d9b16030c11a0786b36457d7cf3a210d005",
-      "bytes": 1582,
+      "sha256": "86d57bf8ef1b1b33e5546f9d82c9f3872cf6cecd4f2b86d4f81efb0bdab218d0",
+      "bytes": 2215,
       "contentType": "application/json",
-      "updatedAt": "2027-01-02T12:04:21.863Z"
+      "updatedAt": "2027-01-02T13:05:32.489Z"
     },
     "pieces/art-2027-01-02-37hp/imageDataUri.png": {
       "path": "pieces/art-2027-01-02-37hp/imageDataUri.png",
@@ -1443,7 +1443,35 @@
       "sha256": "9ae5e9eb9f02acf51a66b687dc85816a03bf5795bdc3837ee852d099b0f3b4d8",
       "bytes": 287376,
       "contentType": "image/png",
-      "updatedAt": "2027-01-02T12:04:21.863Z"
+      "updatedAt": "2027-01-02T13:05:32.489Z"
+    },
+    "pieces/art-2027-01-02-ud36/imageDataUri.png": {
+      "path": "pieces/art-2027-01-02-ud36/imageDataUri.png",
+      "sha256": "66e8a88dae226082fc352c150d88756a8e23b0503471dddfdc0fbf76089451f8",
+      "bytes": 184266,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T13:05:32.485Z"
+    },
+    "pieces/art-2027-01-02-ud36/piece.json": {
+      "path": "pieces/art-2027-01-02-ud36/piece.json",
+      "sha256": "adade479e1e62693b97c409c2a4567e66c314b5937095e5b14f7aa2bdc862919",
+      "bytes": 2180,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T13:05:32.485Z"
+    },
+    "previews/art-2027-01-02-ud36.png": {
+      "path": "previews/art-2027-01-02-ud36.png",
+      "sha256": "66e8a88dae226082fc352c150d88756a8e23b0503471dddfdc0fbf76089451f8",
+      "bytes": 184266,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T13:05:32.485Z"
+    },
+    "projects/frozen-greenhouse/assets/low-sun-cup.png": {
+      "path": "projects/frozen-greenhouse/assets/low-sun-cup.png",
+      "sha256": "66e8a88dae226082fc352c150d88756a8e23b0503471dddfdc0fbf76089451f8",
+      "bytes": 184266,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T13:05:32.489Z"
     }
   },
   "pieces": {
@@ -1583,5 +1611,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T10:33:17.458Z"
+  "updatedAt": "2027-01-02T12:04:27.257Z"
 }
