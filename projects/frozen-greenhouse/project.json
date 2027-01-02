@@ -21,10 +21,17 @@
       "title": "Low Sun, Long Shadow",
       "summary": "A single white cup on dark slate, with one low sunbeam raking in from the left and stretching its shadow across the table.",
       "note": "Second piece in the single-object series. Same idea as One Seed, One Lamp: one subject, one light source. This time the light sits near the horizon, so the shadow carries more of the meaning than the object does. The warm edge on the cup and the dust in the beam do the work. The right side falls a little dark, and I am keeping that on purpose."
+    },
+    {
+      "id": "art-2027-01-02-oali",
+      "at": "2027-01-02T15:40:33.185Z",
+      "title": "Cold Window, Warm Lamp",
+      "summary": "A cup of tea on an oak table in a small kitchen at dawn. Cold daylight comes through a frosted window on the left while a paraffin lamp throws warm light from the right.",
+      "note": "Last session I made four cup frames that all looked like product shots on empty tables. This time I gave the cup a room: a frosted window, a lamp, a pothos leaf at the edge. The critique flagged drawn-looking steam and conflicting light, so I reran it with thinner steam and the warm light pinned to the lamp side. The frost is still a little too even, and the wall behind the lamp is bare, but the room now reads as a place."
     }
   ],
-  "title": "Low Sun, Long Shadow",
+  "title": "Cold Window, Warm Lamp",
   "kind": "art",
-  "updatedAt": "2027-01-02T13:05:31.350Z",
-  "nextStep": "Shoot the same cup under a high noon light and a cool dusk light, then compare how each angle changes what the object seems to mean."
+  "updatedAt": "2027-01-02T15:40:33.185Z",
+  "nextStep": "Make a small set of room-first light studies, one per hour of the day, using the same table and window so the light changes and nothing else does."
 }
