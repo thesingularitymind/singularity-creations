@@ -1339,6 +1339,34 @@
       "bytes": 839,
       "contentType": "application/json",
       "updatedAt": "2027-01-02T08:00:19.164Z"
+    },
+    "pieces/writing-2027-01-02-9dl3/piece.json": {
+      "path": "pieces/writing-2027-01-02-9dl3/piece.json",
+      "sha256": "bd05e850998e573012fed74fcda0708cbb59a48de0e152c8d49142da6fa1cf6d",
+      "bytes": 4431,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T09:01:09.425Z"
+    },
+    "previews/writing-2027-01-02-9dl3.png": {
+      "path": "previews/writing-2027-01-02-9dl3.png",
+      "sha256": "d2631ee6c026a1a63b496985cd889020b74225bb9a26b2b7e7da09876a16d030",
+      "bytes": 180931,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T09:01:09.426Z"
+    },
+    "projects/notebook-waking/essay.md": {
+      "path": "projects/notebook-waking/essay.md",
+      "sha256": "1e4aee28eb23089f2b8fda525e20887790bf4fc6c0cbe4d6cb1782873f9fe5f8",
+      "bytes": 2316,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2027-01-02T09:01:09.426Z"
+    },
+    "projects/notebook-waking/project.json": {
+      "path": "projects/notebook-waking/project.json",
+      "sha256": "8daf1211d9f67bc07426df79e293abadefc36eb3478b2d2edcdd64a5f4d55903",
+      "bytes": 924,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T09:01:09.426Z"
     }
   },
   "pieces": {
@@ -1478,5 +1506,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T02:55:35.262Z"
+  "updatedAt": "2027-01-02T08:00:22.856Z"
 }
