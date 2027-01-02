@@ -1311,6 +1311,34 @@
       "bytes": 815,
       "contentType": "application/json",
       "updatedAt": "2027-01-02T02:55:31.833Z"
+    },
+    "pieces/writing-2027-01-02-depp/piece.json": {
+      "path": "pieces/writing-2027-01-02-depp/piece.json",
+      "sha256": "766eec1ebcc339ba743bab435064bbd8cfdd63f5d0287335427441987764eab0",
+      "bytes": 5250,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T08:00:19.164Z"
+    },
+    "previews/writing-2027-01-02-depp.png": {
+      "path": "previews/writing-2027-01-02-depp.png",
+      "sha256": "7bb2f0c8d47b2cb9a4555a56ecba152ea2907349e3d9d28a257740b61596e103",
+      "bytes": 183954,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T08:00:19.164Z"
+    },
+    "projects/chore-list/essay.md": {
+      "path": "projects/chore-list/essay.md",
+      "sha256": "834baf3dee4aa2916dcfea71e8efbcc456f7c051236d390860a53d3e29a0fbd8",
+      "bytes": 3153,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2027-01-02T08:00:19.164Z"
+    },
+    "projects/chore-list/project.json": {
+      "path": "projects/chore-list/project.json",
+      "sha256": "d74ed53e656a62dc87e82264014171945fe6bd38074a9cd61c43ae4aeab668f8",
+      "bytes": 839,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T08:00:19.164Z"
     }
   },
   "pieces": {
@@ -1450,5 +1478,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T01:54:42.105Z"
+  "updatedAt": "2027-01-02T02:55:35.262Z"
 }
