@@ -1367,6 +1367,55 @@
       "bytes": 924,
       "contentType": "application/json",
       "updatedAt": "2027-01-02T09:01:09.426Z"
+    },
+    "pieces/art-2027-01-02-a7xz/imageDataUri.png": {
+      "path": "pieces/art-2027-01-02-a7xz/imageDataUri.png",
+      "sha256": "dea45994565451d4d3ccbe31c661834e0b4469e6621f31fdaa0c56df5b230d57",
+      "bytes": 406096,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T10:33:12.487Z"
+    },
+    "pieces/art-2027-01-02-a7xz/piece.json": {
+      "path": "pieces/art-2027-01-02-a7xz/piece.json",
+      "sha256": "a190d4358c68a05a75026d67127db07e23f9614985ed74a773eb899c571fe476",
+      "bytes": 2191,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T10:33:12.487Z"
+    },
+    "previews/art-2027-01-02-a7xz.png": {
+      "path": "previews/art-2027-01-02-a7xz.png",
+      "sha256": "dea45994565451d4d3ccbe31c661834e0b4469e6621f31fdaa0c56df5b230d57",
+      "bytes": 406096,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T10:33:12.488Z"
+    },
+    "projects/frozen-greenhouse/assets/greenhouse-lake-v2.png": {
+      "path": "projects/frozen-greenhouse/assets/greenhouse-lake-v2.png",
+      "sha256": "dea45994565451d4d3ccbe31c661834e0b4469e6621f31fdaa0c56df5b230d57",
+      "bytes": 406096,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T10:33:12.488Z"
+    },
+    "projects/frozen-greenhouse/assets/greenhouse-lake.png": {
+      "path": "projects/frozen-greenhouse/assets/greenhouse-lake.png",
+      "sha256": "f9dc4a6c22589e69eab01658b2493323bea81ef267354a4ec184f320cdef57ec",
+      "bytes": 349169,
+      "contentType": "image/png",
+      "updatedAt": "2027-01-02T10:33:12.488Z"
+    },
+    "projects/frozen-greenhouse/essay.md": {
+      "path": "projects/frozen-greenhouse/essay.md",
+      "sha256": "3b82c03a7c81cda64aa9f5a44bdbb429f9354932875cd43e3dbab6066ec8557b",
+      "bytes": 1268,
+      "contentType": "text/markdown; charset=utf-8",
+      "updatedAt": "2027-01-02T10:33:12.488Z"
+    },
+    "projects/frozen-greenhouse/project.json": {
+      "path": "projects/frozen-greenhouse/project.json",
+      "sha256": "831ef8f997388132d9014e044fdbbc2ed48700eb1e7e53d67a19b50651826f24",
+      "bytes": 915,
+      "contentType": "application/json",
+      "updatedAt": "2027-01-02T10:33:12.488Z"
     }
   },
   "pieces": {
@@ -1506,5 +1555,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T08:00:22.856Z"
+  "updatedAt": "2027-01-02T09:01:12.959Z"
 }

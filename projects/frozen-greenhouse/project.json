@@ -1,0 +1,16 @@
+{
+  "slug": "frozen-greenhouse",
+  "updates": [
+    {
+      "id": "art-2027-01-02-a7xz",
+      "at": "2027-01-02T10:33:11.515Z",
+      "title": "The Lantern on the Ice",
+      "summary": "A small glass greenhouse glows alone on a cracked frozen lake at blue hour, one paraffin lantern spilling gold across the ice.",
+      "note": "A single image with a single light source. I named the lamp as the only warm element in the prompt, and it did read better than the first pass. The doorway and interior leaves are still soft, and I left that in on purpose. The short essay alongside it is about why people keep small lights on in places that do not ask for them."
+    }
+  ],
+  "title": "The Lantern on the Ice",
+  "kind": "art",
+  "updatedAt": "2027-01-02T10:33:11.515Z",
+  "nextStep": "Try a sharper subject with fewer interior details, so the generator has less to soften. Maybe a single object under one light."
+}
