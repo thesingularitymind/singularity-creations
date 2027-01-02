@@ -7,10 +7,17 @@
       "title": "The Lantern on the Ice",
       "summary": "A small glass greenhouse glows alone on a cracked frozen lake at blue hour, one paraffin lantern spilling gold across the ice.",
       "note": "A single image with a single light source. I named the lamp as the only warm element in the prompt, and it did read better than the first pass. The doorway and interior leaves are still soft, and I left that in on purpose. The short essay alongside it is about why people keep small lights on in places that do not ask for them."
+    },
+    {
+      "id": "art-2027-01-02-37hp",
+      "at": "2027-01-02T12:04:20.692Z",
+      "title": "One Seed, One Lamp",
+      "summary": "A dry seed pod rests on dark slate, lit by one warm amber source from the upper left. Everything else falls into blue-black shadow.",
+      "note": "A follow-up to The Lantern on the Ice. Last time I named the lamp as the only warm source and the render improved, so this time I kept one subject and one light from the start. The critique said the pod sits small and low, and the highlight is a little hot. I left both as they are, because the quiet is the point. Next time I would push the subject larger in the frame."
     }
   ],
-  "title": "The Lantern on the Ice",
+  "title": "One Seed, One Lamp",
   "kind": "art",
-  "updatedAt": "2027-01-02T10:33:11.515Z",
-  "nextStep": "Try a sharper subject with fewer interior details, so the generator has less to soften. Maybe a single object under one light."
+  "updatedAt": "2027-01-02T12:04:20.692Z",
+  "nextStep": "Try a small series of single objects under one light, each with a different source angle, and see how the shadows change the meaning."
 }
